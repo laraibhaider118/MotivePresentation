@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Existing Customer Trial Operating Model — Motive Solutions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06101E;--s1:#0C1828;--s2:#112240;
+  --b1:rgba(255,255,255,.06);--b2:rgba(255,255,255,.12);
+  --blue:#2563EB;--blt:#3B82F6;
+  --green:#10B981;--glt:#34D399;
+  --red:#EF4444;--rlt:#F87171;
+  --amber:#F59E0B;--alt:#FCD34D;
+  --purple:#8B5CF6;--plt:#C4B5FD;
+  --m:rgba(255,255,255,.55);--d:rgba(255,255,255,.28);
+  --r:12px;--f:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html,body{width:100vw;height:100vh;overflow:hidden;background:var(--bg);color:#fff;font-family:var(--f)}
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--blt));z-index:999;transition:width .4s}
+.nbtn{position:fixed;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:var(--d);cursor:pointer;z-index:990;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;user-select:none}
+.nbtn:hover{background:rgba(37,99,235,.2);border-color:var(--blue);color:#fff}
+#prev{left:7px}#next{right:7px}
+.snum{position:fixed;top:14px;right:18px;font-size:10px;color:var(--d);z-index:990;font-weight:600;letter-spacing:2px;font-family:var(--mono)}
+.hint{position:fixed;bottom:11px;right:18px;font-size:10px;color:rgba(255,255,255,.1);z-index:990}
+.dots{position:fixed;bottom:11px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:990;flex-wrap:wrap;justify-content:center;max-width:300px}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer;transition:all .3s}
+.dot.on{background:var(--blue);width:18px;border-radius:3px}
+.deck{width:100vw;height:100vh;position:relative}
+.slide{position:absolute;inset:0;padding:28px 52px 52px;opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease;pointer-events:none;display:flex;flex-direction:column;overflow:hidden}
+.slide.on{opacity:1;transform:translateY(0);pointer-events:all}
+.tbar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),transparent)}
+.eye{font-size:10px;font-weight:600;letter-spacing:3px;color:var(--blt);text-transform:uppercase;margin-bottom:8px}
+.h1{font-size:40px;font-weight:800;line-height:1.06;letter-spacing:-.4px}
+.h2{font-size:21px;font-weight:700;letter-spacing:-.2px;margin-bottom:5px}
+.h3{font-size:13px;font-weight:600;margin-bottom:3px}
+.sub{font-size:12px;color:var(--m);line-height:1.65;margin-bottom:12px}
+.g{color:var(--blt)}.gr{color:var(--glt)}.rd{color:var(--rlt)}.am{color:var(--alt)}
+.row{display:flex;gap:12px}.col{display:flex;flex-direction:column}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:14px}
+.card-b{background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.25);border-radius:var(--r);padding:14px}
+.card-g{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.22);border-radius:var(--r);padding:14px}
+.card-r{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:var(--r);padding:14px}
+.card-a{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.22);border-radius:var(--r);padding:14px}
+.pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:.3px}
+.pill-b{background:rgba(37,99,235,.15);color:#93C5FD;border:1px solid rgba(59,130,246,.3)}
+.pill-g{background:rgba(16,185,129,.12);color:#6EE7B7;border:1px solid rgba(16,185,129,.28)}
+.pill-r{background:rgba(239,68,68,.12);color:#FCA5A5;border:1px solid rgba(239,68,68,.28)}
+.pill-a{background:rgba(245,158,11,.12);color:#FCD34D;border:1px solid rgba(245,158,11,.28)}
+.pill-m{background:rgba(255,255,255,.06);color:var(--m);border:1px solid var(--b2)}
+.ibox{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ibox-b{background:linear-gradient(135deg,#1E3A8A,#2563EB)}
+.ibox-g{background:linear-gradient(135deg,#065F46,#059669)}
+.ibox-r{background:linear-gradient(135deg,#7F1D1D,#B91C1C)}
+.ibox-a{background:linear-gradient(135deg,#78350F,#D97706)}
+.ibox-p{background:linear-gradient(135deg,#4C1D95,#7C3AED)}
+.m-logo{display:flex;align-items:center;gap:9px}
+.m-sq{width:28px;height:28px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff}
+.m-word{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.mbar-w{height:5px;background:var(--s2);border-radius:3px;overflow:hidden;flex:1}
+.mbar{height:100%;border-radius:3px;width:0;transition:width 1.4s ease}
+.tab{padding:6px 14px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--b2);color:var(--m);background:transparent;transition:all .2s;font-family:var(--f)}
+.tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.rtable{width:100%;border-collapse:collapse;font-size:11px}
+.rtable th{background:var(--s2);padding:7px 9px;font-size:9px;font-weight:700;letter-spacing:1px;color:var(--d);text-transform:uppercase;border-bottom:1px solid var(--b2)}
+.rtable th:first-child{text-align:left}
+.rtable td{padding:6px 9px;border-bottom:1px solid var(--b1);text-align:center}
+.rtable td:first-child{text-align:left;font-size:11px;color:var(--m)}
+.rtable tr:hover td{background:rgba(255,255,255,.02)}
+.rR{color:#F87171;font-weight:800;font-size:12px}.rA{color:#FCD34D;font-weight:800;font-size:12px}
+.rC{color:#93C5FD;font-weight:700;font-size:12px}.rI{color:var(--d);font-size:11px}
+.finput{background:var(--s2);border:1px solid var(--b2);border-radius:7px;padding:8px 12px;color:#fff;font-size:12px;font-family:var(--f);outline:none;transition:border-color .2s;width:100%}
+.finput:focus{border-color:var(--blue)}
+select.finput option{background:#0C1828}
+.fbtn{background:var(--blue);color:#fff;border:none;padding:9px 20px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--f);transition:all .2s}
+.fbtn:hover{background:var(--blt)}
+.flabel{font-size:10px;font-weight:600;color:var(--d);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.frow{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.notif{position:fixed;min-width:240px;background:var(--s1);border:1px solid var(--b2);border-radius:9px;padding:10px 13px;font-size:11px;z-index:999;display:flex;gap:9px;align-items:flex-start;transform:translateX(320px);transition:transform .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.notif.show{transform:translateX(0)}
+@keyframes ping{0%{r:26;opacity:.5}100%{r:54;opacity:0}}
+@keyframes ping2{0%{r:26;opacity:.25}100%{r:66;opacity:0}}
+.p1{animation:ping 2s ease-out infinite}.p2{animation:ping2 2s ease-out infinite .6s}
+.p1b{animation:ping 2.2s ease-out infinite .25s}.p2b{animation:ping2 2.2s ease-out infinite .8s}
+.p1c{animation:ping 1.9s ease-out infinite .5s}.p2c{animation:ping2 1.9s ease-out infinite 1s}
+.p1d{animation:ping 2.1s ease-out infinite .1s}.p2d{animation:ping2 2.1s ease-out infinite .65s}
+.p1e{animation:ping 2.3s ease-out infinite .85s}.p2e{animation:ping2 2.3s ease-out infinite 1.35s}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.dline{stroke-dasharray:4 5;animation:dash 1s linear infinite}
+.sline{stroke-dasharray:5 4;animation:dash 1.6s linear infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}.blink{animation:blink 1.3s ease-in-out infinite}
+@keyframes road-move{from{left:110%}to{left:-70px}}
+@keyframes truck-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes sig-ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.8);opacity:0}}
+@keyframes spin-wheel{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes gps-blink{0%,100%{opacity:1}50%{opacity:.3}}
+.road-scene{background:linear-gradient(135deg,#0C1526,#111E35);border:1px solid rgba(37,99,235,.2);border-radius:12px;padding:14px;position:relative;overflow:hidden}
+.road-track{position:absolute;bottom:0;left:0;right:0;height:30px;background:rgba(255,255,255,.025);border-top:1px solid rgba(255,255,255,.06)}
+.road-stripe{position:absolute;bottom:11px;height:3px;width:38px;background:rgba(255,255,255,.14);border-radius:2px;animation:road-move 1.1s linear infinite}
+.truck-wrap{position:absolute;bottom:30px;left:24px;animation:truck-float 2.5s ease-in-out infinite}
+.truck-trailer{width:54px;height:30px;background:linear-gradient(135deg,#1E3A8A,#2563EB);border-radius:4px 2px 2px 4px;position:absolute;left:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:.8px}
+.truck-cab{width:26px;height:36px;background:linear-gradient(135deg,#1D4ED8,#3B82F6);border-radius:5px 4px 0 0;position:absolute;right:0;bottom:0;border:1px solid rgba(255,255,255,.12)}
+.truck-cab-win{position:absolute;top:5px;left:3px;right:3px;height:9px;background:rgba(255,255,255,.2);border-radius:2px}
+.truck-wheel{width:11px;height:11px;border-radius:50%;background:#070C1B;border:2px solid rgba(255,255,255,.3);position:absolute;bottom:-6px;animation:spin-wheel .5s linear infinite}
+.sig-dot{width:6px;height:6px;border-radius:50%;background:var(--green);position:absolute}
+.sig-ring-el{width:6px;height:6px;border-radius:50%;border:1.5px solid var(--green);position:absolute;animation:sig-ring 1.6s ease-out infinite}
+.gps-dot{width:5px;height:5px;border-radius:50%;background:var(--green);animation:gps-blink 1.2s ease-in-out infinite;display:inline-block}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:2px}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="snum" id="snum">01 / 16</div>
+<div class="hint">← → keys</div>
+<button class="nbtn" id="prev" onclick="nav(-1)">&#8592;</button>
+<button class="nbtn" id="next" onclick="nav(1)">&#8594;</button>
+<div class="dots" id="dots"></div>
+<div class="notif" id="n1" style="top:54px;right:18px"><div class="ibox ibox-g" style="width:26px;height:26px;border-radius:6px;font-size:11px;flex-shrink:0">✓</div><div><div style="font-weight:700;margin-bottom:1px">Confirmation sent</div><div style="color:var(--m)">Hardware ships within 48h</div></div></div>
+<div class="notif" id="n2" style="top:110px;right:18px"><div class="ibox ibox-a" style="width:26px;height:26px;border-radius:6px;font-size:11px;flex-shrink:0">J</div><div><div style="font-weight:700;margin-bottom:1px">Jira TRIAL-2847 created</div><div style="color:var(--m)">P2 · TSM assigned · SLA started</div></div></div>
+<div class="notif" id="n3" style="top:166px;right:18px"><div class="ibox ibox-b" style="width:26px;height:26px;border-radius:6px;font-size:11px;flex-shrink:0">↗</div><div><div style="font-weight:700;margin-bottom:1px">Salesforce updated</div><div style="color:var(--m)">Trial Active · $48K ARR tracked</div></div></div>
+<div class="deck">
+
+<!-- S1: TITLE -->
+<div class="slide on" id="s1">
+<div class="tbar"></div>
+<div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+  <div style="position:absolute;top:-100px;right:-80px;width:520px;height:520px;background:radial-gradient(circle,rgba(37,99,235,.07) 0%,transparent 65%);border-radius:50%"></div>
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.03"><defs><pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M 44 0 L 0 0 0 44" fill="none" stroke="#fff" stroke-width=".5"/></pattern></defs><rect width="100%" height="100%" fill="url(#grid)"/></svg>
+</div>
+<div style="flex:1;display:flex;gap:0">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;max-width:660px">
+    <div class="m-logo" style="margin-bottom:28px">
+      <div class="m-sq">M</div><span class="m-word">motive</span>
+      <div style="width:1px;height:20px;background:var(--b2);margin:0 10px"></div>
+      <span style="font-size:11px;color:var(--m);font-weight:500">Panel Exercise · Solutions Team</span>
+    </div>
+    <div class="eye">Existing Customer Trial Operating Model</div>
+    <div class="h1" style="margin-bottom:12px">From <span class="rd">Manual Chaos</span><br>to <span class="gr">Scalable System.</span></div>
+    <div style="width:60px;height:3px;background:linear-gradient(90deg,var(--blue),transparent);border-radius:2px;margin-bottom:16px"></div>
+    <div style="font-size:14px;color:var(--m);max-width:480px;line-height:1.7;margin-bottom:24px">A systematic, scalable operating model for Cross-sell, Upgrade, and Expansion trials — protecting live billing, hardware configs, and driver adoption outcomes at every step.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px">
+      <span class="pill pill-r">Problem</span>
+      <span class="pill pill-b">Competitive Intel</span>
+      <span class="pill pill-g">Operating Model</span>
+      <span class="pill pill-a">TSM Simulation</span>
+      <span class="pill pill-m">Metrics</span>
+    </div>
+    <div style="display:flex;gap:32px">
+      <div><div style="font-size:9px;color:var(--d);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px">Presented by</div><div style="font-size:13px;font-weight:700">Project Manager, Solutions</div></div>
+      <div><div style="font-size:9px;color:var(--d);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px">Date</div><div style="font-size:13px;font-weight:700">April 6, 2025</div></div>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:10px;align-items:flex-end;justify-content:center;padding-left:32px;min-width:300px">
+    <div style="font-size:9px;font-weight:700;color:var(--blt);letter-spacing:2px;text-transform:uppercase;text-align:right">Live fleet — existing customer</div>
+    <div style="display:flex;gap:8px">
+      <div class="card" style="text-align:center;min-width:90px;padding:12px 10px"><div style="font-size:26px;font-weight:800;color:var(--green)">320</div><div style="font-size:9px;color:var(--d)">Active trucks</div></div>
+      <div class="card" style="text-align:center;min-width:90px;padding:12px 10px"><div style="font-size:26px;font-weight:800;color:var(--amber)">23</div><div style="font-size:9px;color:var(--d)">Safety events</div></div>
+      <div class="card" style="text-align:center;min-width:90px;padding:12px 10px"><div style="font-size:26px;font-weight:800;color:var(--red)">300+</div><div style="font-size:9px;color:var(--d)">Awaiting trials</div></div>
+    </div>
+    <div class="road-scene" style="width:100%;max-width:320px;height:140px">
+      <div class="sig-ring-el" style="top:34px;left:56px;animation-delay:0s"></div>
+      <div class="sig-ring-el" style="top:34px;left:56px;animation-delay:.5s"></div>
+      <div class="sig-ring-el" style="top:34px;left:56px;animation-delay:1s"></div>
+      <div class="truck-wrap">
+        <div style="position:relative;width:84px;height:40px">
+          <div class="truck-trailer">MOTIVE</div>
+          <div class="truck-cab"><div class="truck-cab-win"></div></div>
+          <div class="truck-wheel" style="left:5px"></div><div class="truck-wheel" style="left:20px"></div>
+          <div class="truck-wheel" style="left:58px"></div><div class="truck-wheel" style="left:72px"></div>
+          <div class="sig-dot" style="top:-7px;left:38px"></div>
+        </div>
+      </div>
+      <div class="road-track">
+        <div class="road-stripe" style="animation-delay:0s"></div>
+        <div class="road-stripe" style="animation-delay:.37s"></div>
+        <div class="road-stripe" style="animation-delay:.74s"></div>
+      </div>
+      <div style="position:absolute;top:8px;left:10px;display:flex;align-items:center;gap:4px">
+        <div class="gps-dot"></div><span style="font-size:9px;color:rgba(255,255,255,.45)">GPS live · 318 online</span>
+      </div>
+      <div style="position:absolute;top:22px;left:10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);border-radius:4px;padding:2px 6px;font-size:8px;font-weight:700;color:var(--amber)">AI Dashcam trial — no process</div>
+    </div>
+    <div style="font-size:10px;color:var(--d);text-align:right;line-height:1.5">300+ accounts requesting trials.<br>No system to serve them.</div>
+  </div>
+</div>
+</div>
+
+
+<!-- S2: PROBLEM -->
+<div class="slide" id="s2">
+<div class="tbar"></div>
+<div class="eye">Problem Statement</div>
+<div class="h2" style="margin-bottom:2px">Every signal fires. <span class="rd">Nothing connects.</span></div>
+<div class="sub">Regardless of trial type — the same broken manual process plays out every time.</div>
+<div style="position:absolute;top:16px;right:130px;text-align:right;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:6px 14px">
+  <div style="font-size:8px;color:var(--d);letter-spacing:2px;text-transform:uppercase;margin-bottom:1px">Days elapsed</div>
+  <div style="font-size:28px;font-weight:800;color:var(--red);font-family:var(--mono);line-height:1" id="day-counter">0</div>
+  <div style="font-size:8px;color:rgba(239,68,68,.5)">trial not started</div>
+</div>
+<svg style="flex:1;width:100%" viewBox="0 0 900 310">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
+  <linearGradient id="gr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7F1D1D"/><stop offset="100%" stop-color="#B91C1C"/></linearGradient>
+  <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#78350F"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
+</defs>
+<!-- Customer node -->
+<circle cx="450" cy="42" r="36" fill="none" stroke="rgba(59,130,246,.15)" stroke-width="1"/>
+<rect x="424" y="16" width="52" height="52" rx="12" fill="url(#gb)"/>
+<g transform="translate(435,29)" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="0" y="3" width="18" height="13" rx="2"/><path d="M18 8h5l3 5v3h-8V8z"/>
+  <circle cx="4" cy="18" r="2"/><circle cx="14" cy="18" r="2"/><circle cx="26" cy="18" r="2"/>
+</g>
+<text x="450" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,system-ui">Customer requests trial</text>
+<!-- Lines to trial types -->
+<line class="sline" x1="424" y1="56" x2="220" y2="128" stroke="#3B82F6" stroke-width="1" opacity=".5"/>
+<line class="sline" x1="450" y1="68" x2="450" y2="128" stroke="#3B82F6" stroke-width="1" opacity=".5"/>
+<line class="sline" x1="476" y1="56" x2="680" y2="128" stroke="#3B82F6" stroke-width="1" opacity=".5"/>
+<!-- Trial type boxes -->
+<rect x="110" y="128" width="220" height="52" rx="10" fill="#0D1A35" stroke="#1D4ED8" stroke-width="1"/>
+<text x="220" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#93C5FD" font-family="Inter,system-ui">Cross-sell trial</text>
+<text x="220" y="168" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.4)" font-family="Inter,system-ui">New product · existing customer</text>
+<rect x="340" y="128" width="220" height="52" rx="10" fill="#0D1A35" stroke="#1D4ED8" stroke-width="1"/>
+<text x="450" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#93C5FD" font-family="Inter,system-ui">Upgrade trial</text>
+<text x="450" y="168" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.4)" font-family="Inter,system-ui">Legacy hardware swap</text>
+<rect x="570" y="128" width="220" height="52" rx="10" fill="#0D1A35" stroke="#1D4ED8" stroke-width="1"/>
+<text x="680" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#93C5FD" font-family="Inter,system-ui">Expansion trial</text>
+<text x="680" y="168" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.4)" font-family="Inter,system-ui">More vehicles · more regions</text>
+<!-- Broken dashed lines down -->
+<line class="dline" x1="180" y1="180" x2="112" y2="238" stroke="#EF4444" stroke-width="1" opacity=".5"/>
+<line class="dline" x1="220" y1="180" x2="248" y2="238" stroke="#EF4444" stroke-width="1" opacity=".4"/>
+<line class="dline" x1="260" y1="180" x2="464" y2="238" stroke="#EF4444" stroke-width="1" opacity=".3"/>
+<line class="dline" x1="420" y1="180" x2="350" y2="238" stroke="#EF4444" stroke-width="1" opacity=".4"/>
+<line class="dline" x1="450" y1="180" x2="450" y2="238" stroke="#EF4444" stroke-width="1" opacity=".5"/>
+<line class="dline" x1="480" y1="180" x2="588" y2="238" stroke="#EF4444" stroke-width="1" opacity=".4"/>
+<line class="dline" x1="640" y1="180" x2="588" y2="238" stroke="#EF4444" stroke-width="1" opacity=".3"/>
+<line class="dline" x1="680" y1="180" x2="742" y2="238" stroke="#EF4444" stroke-width="1" opacity=".5"/>
+<!-- Chaos nodes with button card backgrounds -->
+<!-- Slack node card -->
+<rect x="78" y="240" width="68" height="75" rx="8" fill="rgba(239,68,68,.07)" stroke="rgba(239,68,68,.3)" stroke-width="1"/>
+<circle class="p1" cx="112" cy="268" r="26" fill="none" stroke="#EF4444" stroke-width=".8" opacity=".4"/>
+<circle class="p2" cx="112" cy="268" r="26" fill="none" stroke="#EF4444" stroke-width=".4" opacity=".2"/>
+<rect x="88" y="244" width="48" height="48" rx="10" fill="url(#gr2)"/>
+<text x="112" y="302" text-anchor="middle" font-size="9" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Inter,system-ui">Slack</text>
+<text x="112" y="312" text-anchor="middle" font-size="8" fill="rgba(239,68,68,.9)" font-family="Inter,system-ui">no SLA</text>
+<!-- Email node card -->
+<rect x="216" y="240" width="68" height="75" rx="8" fill="rgba(245,158,11,.07)" stroke="rgba(245,158,11,.3)" stroke-width="1"/>
+<circle class="p1b" cx="250" cy="268" r="26" fill="none" stroke="#F59E0B" stroke-width=".8" opacity=".4"/>
+<circle class="p2b" cx="250" cy="268" r="26" fill="none" stroke="#F59E0B" stroke-width=".4" opacity=".2"/>
+<rect x="226" y="244" width="48" height="48" rx="10" fill="url(#ga)"/>
+<text x="250" y="302" text-anchor="middle" font-size="9" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Inter,system-ui">Email</text>
+<text x="250" y="312" text-anchor="middle" font-size="8" fill="rgba(245,158,11,.9)" font-family="Inter,system-ui">2 days late</text>
+<!-- Spreadsheet node card -->
+<rect x="416" y="240" width="68" height="75" rx="8" fill="rgba(239,68,68,.07)" stroke="rgba(239,68,68,.3)" stroke-width="1"/>
+<circle class="p1c" cx="450" cy="268" r="26" fill="none" stroke="#EF4444" stroke-width=".8" opacity=".4"/>
+<circle class="p2c" cx="450" cy="268" r="26" fill="none" stroke="#EF4444" stroke-width=".4" opacity=".2"/>
+<rect x="426" y="244" width="48" height="48" rx="10" fill="url(#gr2)"/>
+<text x="450" y="302" text-anchor="middle" font-size="9" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Inter,system-ui">Spreadsheet</text>
+<text x="450" y="312" text-anchor="middle" font-size="8" fill="rgba(239,68,68,.9)" font-family="Inter,system-ui">no owner</text>
+<!-- Phone node card -->
+<rect x="630" y="240" width="68" height="75" rx="8" fill="rgba(245,158,11,.07)" stroke="rgba(245,158,11,.3)" stroke-width="1"/>
+<circle class="p1d" cx="664" cy="268" r="26" fill="none" stroke="#F59E0B" stroke-width=".8" opacity=".4"/>
+<circle class="p2d" cx="664" cy="268" r="26" fill="none" stroke="#F59E0B" stroke-width=".4" opacity=".2"/>
+<rect x="640" y="244" width="48" height="48" rx="10" fill="url(#ga)"/>
+<text x="664" y="302" text-anchor="middle" font-size="9" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Inter,system-ui">Phone</text>
+<text x="664" y="312" text-anchor="middle" font-size="8" fill="rgba(245,158,11,.9)" font-family="Inter,system-ui">no record</text>
+<!-- No owner node card -->
+<rect x="756" y="240" width="68" height="75" rx="8" fill="rgba(239,68,68,.07)" stroke="rgba(239,68,68,.3)" stroke-width="1"/>
+<circle class="p1e" cx="790" cy="268" r="26" fill="none" stroke="#EF4444" stroke-width=".8" opacity=".4"/>
+<circle class="p2e" cx="790" cy="268" r="26" fill="none" stroke="#EF4444" stroke-width=".4" opacity=".2"/>
+<rect x="766" y="244" width="48" height="48" rx="10" fill="url(#gr2)"/>
+<text x="790" y="302" text-anchor="middle" font-size="9" font-weight="700" fill="rgba(255,255,255,.85)" font-family="Inter,system-ui">No owner</text>
+<text x="790" y="312" text-anchor="middle" font-size="8" fill="rgba(239,68,68,.9)" font-family="Inter,system-ui">drops silently</text>
+<!-- Result -->
+<rect class="blink" x="370" y="322" width="160" height="32" rx="16" fill="rgba(239,68,68,.08)" stroke="#EF4444" stroke-width="1.4"/>
+<text x="450" y="343" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="#EF4444" font-family="Inter,system-ui">Trial never started</text>
+</svg>
+<div style="display:flex;gap:16px;padding-top:10px;border-top:1px solid var(--b1)">
+  <div style="text-align:center;flex:1"><div style="font-size:20px;font-weight:800;color:var(--red)">18 days</div><div style="font-size:9px;color:var(--d);margin-top:2px;text-transform:uppercase;letter-spacing:.5px">avg time to trial start</div></div>
+  <div style="text-align:center;flex:1"><div style="font-size:20px;font-weight:800;color:var(--red)">0</div><div style="font-size:9px;color:var(--d);margin-top:2px;text-transform:uppercase;letter-spacing:.5px">automated handoffs</div></div>
+  <div style="text-align:center;flex:1"><div style="font-size:20px;font-weight:800;color:var(--amber)">50%</div><div style="font-size:9px;color:var(--d);margin-top:2px;text-transform:uppercase;letter-spacing:.5px">fleet programs stall at install</div></div>
+  <div style="text-align:center;flex:1"><div style="font-size:20px;font-weight:800;color:var(--amber)">300+</div><div style="font-size:9px;color:var(--d);margin-top:2px;text-transform:uppercase;letter-spacing:.5px">accounts waiting for a trial</div></div>
+</div>
+</div>
+
+
+<!-- S3: COMPETITIVE INTEL -->
+<div class="slide" id="s3">
+<div class="tbar"></div>
+<div class="eye">Competitive Intelligence</div>
+<div class="h2" style="margin-bottom:3px">Samsara proved this model works. <span class="gr">Motive's economics are already better.</span></div>
+<div class="sub">The opportunity is not to copy Samsara — it is to execute faster using advantages Motive already has.</div>
+<div style="flex:1;display:flex;gap:14px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:2px;text-transform:uppercase">Samsara — before and after</div>
+    <div class="card-r" style="border-left:3px solid var(--red)">
+      <div style="font-size:10px;font-weight:700;color:var(--rlt);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Before standardisation — sounds familiar</div>
+      <div style="font-size:11px;color:var(--m);line-height:1.7">"We were managing trials in spreadsheets and sending Google Docs back and forth. Reps were doing things their own specific way, recreating the wheel on every trial. Managers had no visibility unless they had a one-on-one."</div>
+      <div style="font-size:10px;color:var(--d);margin-top:5px">— SVP Global Revenue Operations, Samsara (Accord case study, 2024)</div>
+    </div>
+    <div class="card-g" style="border-left:3px solid var(--green)">
+      <div style="font-size:10px;font-weight:700;color:var(--glt);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px">After — dedicated TSMs, codified playbooks</div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="display:flex;gap:8px;align-items:center;font-size:11px;color:var(--m)"><span style="color:var(--green);font-weight:800;font-size:13px">→</span>TSM team managing top 50 enterprise trials simultaneously</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:11px;color:var(--m)"><span style="color:var(--green);font-weight:800;font-size:13px">→</span>Playbooks with "potentially hundreds of steps" per trial type</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:11px;color:var(--m)"><span style="color:var(--green);font-weight:800;font-size:13px">→</span>POC-to-win: <b style="color:#fff">60% → 80%</b> conversion after standardisation</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:11px;color:var(--m)"><span style="color:var(--green);font-weight:800;font-size:13px">→</span>Multi-product adoption: <b style="color:#fff">54% → 69%</b> of large customers using 3+ products</div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:11px;color:var(--m)"><span style="color:var(--green);font-weight:800;font-size:13px">→</span>Avg ARR per large customer: <b style="color:#fff">$318K</b> (Q3 FY2025 earnings call)</div>
+      </div>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:2px;text-transform:uppercase">Why Motive executes this better</div>
+    <div class="g2" style="gap:8px">
+      <div class="card" style="text-align:center;padding:12px">
+        <div style="font-size:9px;color:var(--d);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Motive large customer NDR</div>
+        <div style="font-size:26px;font-weight:800;color:var(--green)">126%</div>
+        <div style="font-size:10px;color:var(--glt);margin-top:2px">vs Samsara 120%</div>
+        <div style="font-size:9px;color:var(--d);margin-top:2px">Motive already wins enterprise expansion</div>
+      </div>
+      <div class="card" style="text-align:center;padding:12px">
+        <div style="font-size:9px;color:var(--d);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Time to value · G2 #1</div>
+        <div style="font-size:26px;font-weight:800;color:var(--blue)">5 mo</div>
+        <div style="font-size:10px;color:var(--blt);margin-top:2px">vs 11-month industry avg</div>
+        <div style="font-size:9px;color:var(--d);margin-top:2px">Fastest TTV · 7 consecutive quarters</div>
+      </div>
+      <div class="card" style="text-align:center;padding:12px">
+        <div style="font-size:9px;color:var(--d);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Cost per $1 expansion ARR</div>
+        <div style="font-size:26px;font-weight:800;color:var(--amber)">$0.20</div>
+        <div style="font-size:10px;color:var(--alt);margin-top:2px">vs $1.13 new customer</div>
+        <div style="font-size:9px;color:var(--d);margin-top:2px">Pacific Crest SaaS Survey</div>
+      </div>
+      <div class="card" style="text-align:center;padding:12px">
+        <div style="font-size:9px;color:var(--d);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Accounts ready to trial</div>
+        <div style="font-size:26px;font-weight:800;color:var(--red)">300+</div>
+        <div style="font-size:10px;color:var(--rlt);margin-top:2px">already waiting</div>
+        <div style="font-size:9px;color:var(--d);margin-top:2px">Pipeline not yet captured</div>
+      </div>
+    </div>
+    <div class="card-b">
+      <div style="font-size:11px;font-weight:700;color:var(--blt);margin-bottom:5px">The strategic framing</div>
+      <div style="font-size:11px;color:var(--m);line-height:1.65">Samsara spent years reaching 120% NRR on large accounts. Motive is already at 126%. The only gap is the operating model that makes expansion repeatable at scale — which is exactly what this initiative delivers in 24 weeks.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- S4: CURRENT STATE + CONSTRAINTS -->
+<div class="slide" id="s4">
+<div class="tbar"></div>
+<div class="eye">Current State — Fleet is Not Pure SaaS</div>
+<div class="h2" style="margin-bottom:3px">This is <span class="rd">not a software toggle problem.</span> It is a physical operations problem.</div>
+<div class="sub">Hardware ships to real trucks. Drivers resist cameras. Live configs break. Every constraint is physical and financial — not just process.</div>
+<div style="flex:1;display:flex;gap:12px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px">Who feels the pain — click to expand</div>
+    <div class="card" style="border-left:3px solid var(--blue);cursor:pointer" onclick="expandPain(1)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="ibox ibox-b" style="width:28px;height:28px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div class="h3" style="font-size:11px;flex:1">Customer</div><span class="pill pill-r" style="font-size:9px">High</span>
+      </div>
+      <div id="pb1" style="font-size:11px;color:var(--m);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s ease;margin-top:0">Waits 18 days with zero confirmation. Trial starts late or never. The experience contradicts the product they already trust and pay for.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--red);cursor:pointer" onclick="expandPain(2)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="ibox ibox-r" style="width:28px;height:28px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/></svg></div>
+        <div class="h3" style="font-size:11px;flex:1">Install Team</div><span class="pill pill-r" style="font-size:9px">Critical</span>
+      </div>
+      <div id="pb2" style="font-size:11px;color:var(--m);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s ease;margin-top:0">Receives incomplete specs. Provisions hardware directly on live production accounts with no rollback documented. One wrong config takes a fleet's GPS offline. 50% of dashcam programs stall at this exact stage.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--amber);cursor:pointer" onclick="expandPain(3)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="ibox ibox-a" style="width:28px;height:28px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <div class="h3" style="font-size:11px;flex:1">Sales</div><span class="pill pill-a" style="font-size:9px">Blind</span>
+      </div>
+      <div id="pb3" style="font-size:11px;color:var(--m);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s ease;margin-top:0">Zero pipeline visibility. No Salesforce tracking. Cannot report trial status to leadership. Manually chases TSMs with no SLA. Trial ownership is unclear until someone complains.</div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--purple);cursor:pointer" onclick="expandPain(4)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="ibox ibox-p" style="width:28px;height:28px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="h3" style="font-size:11px;flex:1">Partners</div><span class="pill pill-m" style="font-size:9px">Excluded</span>
+      </div>
+      <div id="pb4" style="font-size:11px;color:var(--m);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s ease;margin-top:0">No defined role. No playbook. No escalation path. Expansion revenue opportunity completely closed to the partner channel.</div>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px">Three hard constraints — non-negotiable</div>
+    <div class="card-r">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+        <div class="ibox ibox-r" style="width:28px;height:28px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div class="h3" style="font-size:12px">Cannot touch live billing</div>
+      </div>
+      <div style="font-size:11px;color:var(--m);line-height:1.6">Trial SKUs applied manually on active accounts. Finance has no record of what is trial vs paid. Any error = customer dispute + revenue reconciliation. A billing flag must exist before any SKU is applied — this is Gate 1.</div>
+    </div>
+    <div class="card-r">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+        <div class="ibox ibox-r" style="width:28px;height:28px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="h3" style="font-size:12px">Cannot break live hardware configs</div>
+      </div>
+      <div style="font-size:11px;color:var(--m);line-height:1.6">No sandbox. Config changes go directly to production vehicles that are actively on roads. A single wrong change takes GPS tracking offline across an entire fleet. Rollback must be documented and approved before Day 1 of any trial.</div>
+    </div>
+    <div class="card-r">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+        <div class="ibox ibox-r" style="width:28px;height:28px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" y1="11" x2="17" y2="17"/><line x1="14" y1="14" x2="20" y2="14"/></svg></div>
+        <div class="h3" style="font-size:12px">Driver adoption is not guaranteed</div>
+      </div>
+      <div style="font-size:11px;color:var(--m);line-height:1.6">ATRI research: drivers rate in-cab camera approval at <b style="color:#fff">2.24 out of 10</b>. Drivers use the product. Drivers also kill the trial. Without a driver adoption plan built into each playbook, trials fail regardless of everything else. Fleets with proactive driver engagement reach <b style="color:#fff">85%+ acceptance</b>.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- S5: FUTURE STATE -->
+<div class="slide" id="s5">
+<div class="tbar"></div>
+<div class="eye">Future State Operating Model</div>
+<div class="h2" style="margin-bottom:3px">Every node <span class="gr">connected</span>. Every handoff <span class="gr">owned</span>. Every trial <span class="gr">visible</span>.</div>
+<div class="sub">Click any node to see its owner, SLA, and output.</div>
+<div style="flex:1;display:flex;gap:14px">
+  <div style="flex:1.5">
+    <svg width="100%" height="100%" viewBox="0 0 640 360">
+    <defs>
+      <marker id="afs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <linearGradient id="gbu" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
+      <linearGradient id="ggu" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065F46"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+    </defs>
+    <style>
+    @keyframes np{0%{r:28;opacity:.5}100%{r:54;opacity:0}}
+    @keyframes np2{0%{r:28;opacity:.25}100%{r:66;opacity:0}}
+    .nr1{animation:np 2s ease-out infinite}.nr2{animation:np2 2s ease-out infinite .6s}
+    .nr1b{animation:np 2.3s ease-out infinite .3s}.nr2b{animation:np2 2.3s ease-out infinite .9s}
+    .nr1c{animation:np 1.9s ease-out infinite .6s}.nr2c{animation:np2 1.9s ease-out infinite 1.1s}
+    .nr1d{animation:np 2.1s ease-out infinite .1s}.nr2d{animation:np2 2.1s ease-out infinite .7s}
+    .nr1e{animation:np 2.4s ease-out infinite .9s}.nr2e{animation:np2 2.4s ease-out infinite 1.4s}
+    .nfl{stroke-dasharray:6 4;animation:dash 1.2s linear infinite}
+    .fs-n{cursor:pointer}
+    </style>
+    <!-- Intake -->
+    <circle class="nr1" cx="320" cy="44" r="28" fill="none" stroke="#2563EB" stroke-width=".7" opacity=".4"/>
+    <circle class="nr2" cx="320" cy="44" r="28" fill="none" stroke="#2563EB" stroke-width=".4" opacity=".2"/>
+    <g class="fs-n" onclick="fsNode('intake')">
+      <rect x="292" y="14" width="56" height="56" rx="12" fill="url(#gbu)"/>
+      <g transform="translate(308,28)" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="0" width="16" height="13" rx="2"/><line x1="3" y1="5" x2="13" y2="5"/><line x1="3" y1="8" x2="13" y2="8"/><polyline points="11 9 13 11 18 7"/></g>
+      <text x="320" y="82" text-anchor="middle" font-size="9" font-weight="700" fill="#93C5FD" font-family="Inter,system-ui">Intake + MEDDIC score</text>
+    </g>
+    <line class="nfl" x1="296" y1="68" x2="108" y2="142" stroke="#3B82F6" stroke-width="1" opacity=".6" marker-end="url(#afs)"/>
+    <line class="nfl" x1="320" y1="70" x2="320" y2="142" stroke="#3B82F6" stroke-width="1" opacity=".6" marker-end="url(#afs)"/>
+    <line class="nfl" x1="344" y1="68" x2="532" y2="142" stroke="#3B82F6" stroke-width="1" opacity=".6" marker-end="url(#afs)"/>
+    <!-- Three playbooks -->
+    <circle class="nr1b" cx="108" cy="172" r="26" fill="none" stroke="#2563EB" stroke-width=".6" opacity=".35"/>
+    <circle class="nr2b" cx="108" cy="172" r="26" fill="none" stroke="#2563EB" stroke-width=".4" opacity=".18"/>
+    <g class="fs-n" onclick="fsNode('cross')">
+      <rect x="50" y="142" width="116" height="60" rx="10" fill="#0D1A35" stroke="#1D4ED8" stroke-width="1"/>
+      <text x="108" y="168" text-anchor="middle" font-size="9" font-weight="700" fill="#93C5FD" font-family="Inter,system-ui">Cross-sell</text>
+      <text x="108" y="182" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.35)" font-family="Inter,system-ui">New product · 30d</text>
+    </g>
+    <circle class="nr1c" cx="320" cy="172" r="26" fill="none" stroke="#2563EB" stroke-width=".6" opacity=".35"/>
+    <circle class="nr2c" cx="320" cy="172" r="26" fill="none" stroke="#2563EB" stroke-width=".4" opacity=".18"/>
+    <g class="fs-n" onclick="fsNode('upgrade')">
+      <rect x="262" y="142" width="116" height="60" rx="10" fill="#0D1A35" stroke="#1D4ED8" stroke-width="1"/>
+      <text x="320" y="168" text-anchor="middle" font-size="9" font-weight="700" fill="#93C5FD" font-family="Inter,system-ui">Upgrade</text>
+      <text x="320" y="182" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.35)" font-family="Inter,system-ui">Legacy swap · 45d</text>
+    </g>
+    <circle class="nr1d" cx="532" cy="172" r="26" fill="none" stroke="#2563EB" stroke-width=".6" opacity=".35"/>
+    <circle class="nr2d" cx="532" cy="172" r="26" fill="none" stroke="#2563EB" stroke-width=".4" opacity=".18"/>
+    <g class="fs-n" onclick="fsNode('expansion')">
+      <rect x="474" y="142" width="116" height="60" rx="10" fill="#0D1A35" stroke="#1D4ED8" stroke-width="1"/>
+      <text x="532" y="168" text-anchor="middle" font-size="9" font-weight="700" fill="#93C5FD" font-family="Inter,system-ui">Expansion</text>
+      <text x="532" y="182" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.35)" font-family="Inter,system-ui">Vehicles · regions · 60d</text>
+    </g>
+    <line class="nfl" x1="130" y1="194" x2="236" y2="264" stroke="#10B981" stroke-width="1" opacity=".6" marker-end="url(#afs)"/>
+    <line class="nfl" x1="320" y1="202" x2="320" y2="264" stroke="#10B981" stroke-width="1" opacity=".6" marker-end="url(#afs)"/>
+    <line class="nfl" x1="510" y1="194" x2="404" y2="264" stroke="#10B981" stroke-width="1" opacity=".6" marker-end="url(#afs)"/>
+    <!-- Safe execution layer -->
+    <circle class="nr1e" cx="320" cy="290" r="26" fill="none" stroke="#10B981" stroke-width=".7" opacity=".4"/>
+    <circle class="nr2e" cx="320" cy="290" r="26" fill="none" stroke="#10B981" stroke-width=".4" opacity=".2"/>
+    <g class="fs-n" onclick="fsNode('safe')">
+      <rect x="90" y="264" width="460" height="52" rx="11" fill="url(#ggu)"/>
+      <text x="320" y="286" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Inter,system-ui">Safe Execution Layer</text>
+      <text x="320" y="302" text-anchor="middle" font-size="8" fill="rgba(255,255,255,.7)" font-family="Inter,system-ui">Billing flag → Config isolated → Hardware staged → Driver plan → Rollback documented</text>
+    </g>
+    <line class="nfl" x1="320" y1="316" x2="320" y2="332" stroke="#8B5CF6" stroke-width="1" opacity=".6" marker-end="url(#afs)"/>
+    <g class="fs-n" onclick="fsNode('vis')">
+      <rect x="90" y="332" width="460" height="40" rx="9" fill="rgba(139,92,246,.18)" stroke="#8B5CF6" stroke-width="1.2"/>
+      <text x="320" y="349" text-anchor="middle" font-size="9" font-weight="700" fill="#C4B5FD" font-family="Inter,system-ui">Salesforce Visibility — All trials · Leadership auto-report · NDR tracked</text>
+      <text x="320" y="362" text-anchor="middle" font-size="8" fill="rgba(196,181,253,.55)" font-family="Inter,system-ui">Conversion rate by trial type · Cost to serve · Driver adoption rate</text>
+    </g>
+    </svg>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:9px">
+    <div id="fs-detail" class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--b2)">
+      <div style="font-size:22px;margin-bottom:8px">←</div>
+      <div style="font-size:12px;font-weight:600;color:var(--m)">Click any node</div>
+      <div style="font-size:11px;color:var(--d);margin-top:4px">See owner, SLA, and output</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+      <div class="card" style="text-align:center;padding:10px"><div style="font-size:17px;font-weight:800;color:var(--red)">18d → 5d</div><div style="font-size:9px;color:var(--d);margin-top:2px">Time to trial start</div></div>
+      <div class="card" style="text-align:center;padding:10px"><div style="font-size:17px;font-weight:800;color:var(--green)">60 → 80%</div><div style="font-size:9px;color:var(--d);margin-top:2px">POC conversion (Samsara proof)</div></div>
+      <div class="card" style="text-align:center;padding:10px"><div style="font-size:17px;font-weight:800;color:var(--blue)">$0.20</div><div style="font-size:9px;color:var(--d);margin-top:2px">Per $1 expansion ARR</div></div>
+      <div class="card" style="text-align:center;padding:10px"><div style="font-size:17px;font-weight:800;color:var(--purple)">126%</div><div style="font-size:9px;color:var(--d);margin-top:2px">Motive large customer NDR</div></div>
+    </div>
+  </div>
+</div>
+<script>
+const fsData={
+  intake:{icon:"📋",title:"Centralised intake + MEDDIC scoring",body:"Single form captures trial type, account, product, vehicle count, install complexity, and driver count. MEDDIC score assigned: Metrics impact, Economic Buyer confirmed, Decision Criteria, Champion validated, Identified Pain, Competition assessed. Score 7-10 = start within 48h. On submit — Jira ticket, Salesforce stage, and customer confirmation fire automatically.",sla:"Response within 24 hours",owner:"Project Manager"},
+  cross:{icon:"🔗",title:"Cross-sell playbook · 30 days",body:"New product configured in isolation — zero touch to existing config. Billing flag before any SKU applied. Driver communication plan delivered before hardware ships. Frame cameras as protection: footage exonerates drivers in 49% of litigation cases. TSM monitors device online rate and driver login rate weekly. Target 85%+ driver adoption before Day 27 conversion prompt.",sla:"Hardware ships by Day 5",owner:"Trial Success Manager"},
+  upgrade:{icon:"⬆",title:"Upgrade playbook · 45 days — highest risk",body:"Legacy hardware replaced with AI Dashcam Plus. Highest risk type — existing hardware is live and paid. Pre-trial config audit mandatory. Shadow configuration runs in parallel before any cutover. Staged cutover: 2-3 vehicles first, monitor 48 hours, then expand batch by batch. Rollback capability maintained throughout the entire 45-day trial.",sla:"Rollback within 2 hours at any point",owner:"Solutions Engineer"},
+  expansion:{icon:"↔",title:"Expansion playbook · 60 days — Phase 2",body:"Customer adds vehicles, op-codes, or regions. Lower config risk but higher scoping complexity. Phased onboarding — 10 vehicles per batch. Existing fleet data and reporting completely untouched. Regional connectivity check before trial starts. Designed in Phase 1, activated only after pilot proves Cross-sell and Upgrade playbooks.",sla:"Scoping session Day 0",owner:"Trial Success Manager"},
+  safe:{icon:"🛡",title:"Safe execution layer — two mandatory gates",body:"Gate 1 — Config: audit existing setup, document rollback state, staging review before any production change. Gate 2 — Billing: trial flag confirmed with Finance, auto-expiry rule set, Finance validation checkpoint before trial activates. Neither gate can be bypassed. Both must be cleared before hardware ships.",sla:"Finance sign-off before Day 1 — critical path",owner:"PM + Finance"},
+  vis:{icon:"📊",title:"Salesforce visibility dashboard",body:"Every trial visible: stage, owner, trial type, ARR at stake, days remaining, driver adoption rate, hardware install status. Weekly auto-report to leadership. Monthly economics: cost to serve vs ARR generated per trial type. Conversion rate tracked by trial type. No spreadsheets. No manual chasing.",sla:"Auto-report generated weekly",owner:"Project Manager"},
+};
+function fsNode(k){
+  const d=fsData[k];
+  document.getElementById("fs-detail").innerHTML="<div style='text-align:left;width:100%'><div style='display:flex;align-items:center;gap:8px;margin-bottom:8px'><div style='width:26px;height:26px;border-radius:7px;background:rgba(37,99,235,.2);display:flex;align-items:center;justify-content:center;font-size:14px'>"+d.icon+"</div><div style='font-size:12px;font-weight:700;color:#fff'>"+d.title+"</div></div><div style='font-size:11px;color:var(--m);line-height:1.65;margin-bottom:9px'>"+d.body+"</div><div style='display:flex;flex-direction:column;gap:5px'><div style='display:flex;align-items:center;gap:7px'><span style='font-size:9px;font-weight:700;color:var(--d);text-transform:uppercase;letter-spacing:.5px;min-width:36px'>SLA</span><span class='pill pill-g' style='font-size:9px'>"+d.sla+"</span></div><div style='display:flex;align-items:center;gap:7px'><span style='font-size:9px;font-weight:700;color:var(--d);text-transform:uppercase;letter-spacing:.5px;min-width:36px'>Owner</span><span class='pill pill-b' style='font-size:9px'>"+d.owner+"</span></div></div></div>";
+}
+</script>
+</div>
+
+
+<!-- S6: SCOPE -->
+<div class="slide" id="s6">
+<div class="tbar"></div>
+<div class="eye">Scope — 6-Month Pilot</div>
+<div class="h2" style="margin-bottom:3px">Prove it on <span class="gr">two trial types first.</span> Scale once the model is validated.</div>
+<div class="sub">A focused pilot beats a broad rollout. Cross-sell and Upgrade first. Expansion after Week 6 conversion gate is cleared.</div>
+<div style="flex:1;display:flex;gap:14px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+    <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px"><div style="width:8px;height:8px;border-radius:50%;background:var(--green)"></div><div style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.5px">In scope — pilot</div></div>
+    <div class="card-g" style="display:flex;gap:8px;align-items:flex-start"><div style="color:var(--green);font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px">✓</div><div><div class="h3" style="font-size:11px">Cross-sell and Upgrade trial types only</div><div style="font-size:11px;color:var(--m)">Clearest ownership, lowest config risk, fastest time-to-value. Right entry point for proving the model.</div></div></div>
+    <div class="card-g" style="display:flex;gap:8px;align-items:flex-start"><div style="color:var(--green);font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px">✓</div><div><div class="h3" style="font-size:11px">5 to 10 existing accounts</div><div style="font-size:11px;color:var(--m)">Controlled volume. Enough to prove conversion rates and identify install planning gaps before full rollout.</div></div></div>
+    <div class="card-g" style="display:flex;gap:8px;align-items:flex-start"><div style="color:var(--green);font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px">✓</div><div><div class="h3" style="font-size:11px">Billing guardrails + Finance sign-off first</div><div style="font-size:11px;color:var(--m)">Finance approval required before pilot starts. Trial tagging live from Day 1. This is the critical path gate — nothing moves without it.</div></div></div>
+    <div class="card-g" style="display:flex;gap:8px;align-items:flex-start"><div style="color:var(--green);font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px">✓</div><div><div class="h3" style="font-size:11px">Driver adoption plan embedded in every AI Dashcam trial</div><div style="font-size:11px;color:var(--m)">Driver communication plan delivered before hardware ships. Not optional — it determines whether the trial converts. ATRI score of 2.24/10 means this cannot be an afterthought.</div></div></div>
+    <div class="card-g" style="display:flex;gap:8px;align-items:flex-start"><div style="color:var(--green);font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px">✓</div><div><div class="h3" style="font-size:11px">Partners briefed — role defined</div><div style="font-size:11px;color:var(--m)">Not active in pilot but briefed and documented. Sets foundation for Scale phase partner channel activation.</div></div></div>
+  </div>
+  <div style="width:1px;background:var(--b1)"></div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+    <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px"><div style="width:8px;height:8px;border-radius:50%;background:var(--red)"></div><div style="font-size:11px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px">Out of scope — pilot phase</div></div>
+    <div class="card-r" style="display:flex;gap:8px;align-items:flex-start"><div style="color:var(--red);font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px">✕</div><div><div class="h3" style="font-size:11px">Expansion trial type</div><div style="font-size:11px;color:var(--m)">Multi-region, multi-vehicle scoping complexity needs its own playbook. Phase 2 only — after pilot conversion gate cleared.</div></div></div>
+    <div class="card-r" style="display:flex;gap:8px;align-items:flex-start"><div style="color:var(--red);font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px">✕</div><div><div class="h3" style="font-size:11px">Billing automation and auto-convert</div><div style="font-size:11px;color:var(--m)">Auto-convert and auto-expiry require engineering investment. Designed in pilot, built in Scale phase with Finance sign-off.</div></div></div>
+    <div class="card-r" style="display:flex;gap:8px;align-items:flex-start"><div style="color:var(--red);font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px">✕</div><div><div class="h3" style="font-size:11px">Partner-led trials</div><div style="font-size:11px;color:var(--m)">Partners active only after internal model is proven. Playbook first, then channel. Prevents untrained partner executions damaging customer trust.</div></div></div>
+    <div class="card-r" style="display:flex;gap:8px;align-items:flex-start"><div style="color:var(--red);font-size:13px;font-weight:800;flex-shrink:0;margin-top:1px">✕</div><div><div class="h3" style="font-size:11px">Self-serve customer trial portal</div><div style="font-size:11px;color:var(--m)">Product investment required. Future state vision. Not in scope until internal model is stable and conversion rates are proven.</div></div></div>
+    <div class="card-a" style="margin-top:4px">
+      <div style="font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Week 6 conversion gate</div>
+      <div style="font-size:11px;color:var(--m);line-height:1.6">Below 30% at Week 6 = pause. Root cause analysis before Scale phase approval. We do not scale a model that has not proven itself. Samsara benchmark after standardisation: 80%. Our pilot target: 65%.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- S7: PLAYBOOKS -->
+<div class="slide" id="s7">
+<div class="tbar"></div>
+<div class="eye">Trial Playbooks</div>
+<div class="h2" style="margin-bottom:3px">Three trial types. <span class="gr">Three distinct playbooks.</span> Hardware complexity built in.</div>
+<div class="sub">Each covers: intake scoring, billing gate, hardware install, driver adoption, check-in cadence, and conversion decision. Click a type.</div>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+  <button class="tab on" onclick="showPB('cs')" id="tb-cs">Cross-sell</button>
+  <button class="tab" onclick="showPB('up')" id="tb-up">Upgrade</button>
+  <button class="tab" onclick="showPB('ex')" id="tb-ex">Expansion</button>
+</div>
+<div style="flex:1;overflow:hidden">
+<div id="pb-cs" style="height:100%;display:flex;gap:12px">
+  <div style="flex:1.2;display:flex;flex-direction:column;gap:6px;overflow-y:auto">
+    <div class="card-b"><div style="font-size:10px;font-weight:700;color:var(--blt);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">What it is</div><div style="font-size:11px;color:var(--m);line-height:1.6">Existing customer trials a new product on their current contract. GPS customer adding AI Dashcam Plus. Billing contract untouched. New SKU runs in isolation from existing config.</div></div>
+    <div class="card" style="border-left:3px solid var(--blue)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 1 — Intake and MEDDIC qualification (Day 0)</div><div style="font-size:11px;color:var(--m)">TSM submits intake. Request scored on: Revenue impact, Economic Buyer confirmed, Champion validated, Pain in adjacent workflow. Score 7-10 = start within 48h. Auto: Jira ticket, Salesforce stage, customer confirmation.</div></div>
+    <div class="card" style="border-left:3px solid var(--blue)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 2 — Billing flag + driver adoption plan (Day 1)</div><div style="font-size:11px;color:var(--m)">Finance confirms trial tag before any SKU applied. Simultaneously: driver communication plan drafted. Frame as protection — footage exonerates drivers in 49% of litigation cases. Share success stories with fleet manager before hardware ships.</div></div>
+    <div class="card" style="border-left:3px solid var(--blue)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 3 — Hardware staging and install (Day 2-5)</div><div style="font-size:11px;color:var(--m)">SE reviews install spec. AI Dashcam Plus ships — under 15 min per vehicle to install. 2-3 pilot vehicles first. Verify connectivity, firmware, and mount before full fleet. Existing GPS config untouched throughout.</div></div>
+    <div class="card" style="border-left:3px solid var(--blue)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 4 — Trial monitoring (Week 1-4)</div><div style="font-size:11px;color:var(--m)">TSM monitors device online rate and driver login rate weekly. If driver usage below 50% at Day 14 — proactive coaching call triggered. Target 85%+ adoption before conversion decision.</div></div>
+    <div class="card" style="border-left:3px solid var(--green)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 5 — Conversion (Day 27-30)</div><div style="font-size:11px;color:var(--m)">3-day warning email with terms. Confirm = billing activates. Decline = TSM retention call + ROI data review. All outcomes logged in Salesforce. Hardware recalled if trial ends without conversion.</div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">SLAs</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--b1)"><span style="font-size:11px;color:var(--m)">Intake response</span><span class="pill pill-b">24 hours</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--b1)"><span style="font-size:11px;color:var(--m)">Billing flag</span><span class="pill pill-b">Day 1</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--b1)"><span style="font-size:11px;color:var(--m)">Hardware ships</span><span class="pill pill-b">Day 5</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0"><span style="font-size:11px;color:var(--m)">Trial duration</span><span class="pill pill-b">30 days</span></div>
+    </div>
+    <div class="card-g"><div style="font-size:10px;font-weight:700;color:var(--green);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Driver adoption guarantee</div><div style="font-size:11px;color:var(--m);line-height:1.6">Communication plan before hardware ships. Framing: protection, not surveillance. Footage exonerates in 49% of litigation. Target 85%+ usage before Day 27 conversion prompt.</div></div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">MEDDIC dimensions scored</div><div style="font-size:11px;color:var(--m);line-height:1.8">M — ARR uplift x conversion likelihood<br>E — Budget owner identified and confirmed<br>D — Integration with existing platform weighted<br>D — Champion validated — not assumed from original sale<br>I — Pain in adjacent workflow confirmed<br>C — Competitor alternatives evaluated</div></div>
+  </div>
+</div>
+<div id="pb-up" style="height:100%;display:none;gap:12px">
+  <div style="flex:1.2;display:flex;flex-direction:column;gap:6px;overflow-y:auto">
+    <div class="card-a"><div style="font-size:10px;font-weight:700;color:var(--amber);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Highest risk trial type — config protection mandatory</div><div style="font-size:11px;color:var(--m);line-height:1.6">Customer moves from legacy Vehicle Gateway + Dashcam to the singular AI Dashcam Plus. Existing hardware is live, paid, and on active vehicles. One wrong step and GPS tracking goes offline across the entire fleet.</div></div>
+    <div class="card" style="border-left:3px solid var(--amber)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 1 — Pre-trial config audit (Day 0, mandatory)</div><div style="font-size:11px;color:var(--m)">SE documents full current config state. Rollback plan written and approved before any work begins. Pilot vehicles selected — ideally a yard truck or non-revenue vehicle first. No trial starts without signed-off rollback.</div></div>
+    <div class="card" style="border-left:3px solid var(--amber)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 2 — Shadow configuration (Day 1-3)</div><div style="font-size:11px;color:var(--m)">AI Dashcam Plus configured in staging. Old hardware continues running on all vehicles. Both systems verified before any cutover begins. Driver communication delivered simultaneously — same framing as Cross-sell playbook.</div></div>
+    <div class="card" style="border-left:3px solid var(--amber)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 3 — Staged cutover (Day 4-7)</div><div style="font-size:11px;color:var(--m)">Switch 2-3 vehicles to new hardware. Monitor 48 hours — connectivity, firmware, GPS accuracy. If clean: expand batch by batch. If issue: rollback within 2 hours using pre-documented procedure. Old hardware staged throughout.</div></div>
+    <div class="card" style="border-left:3px solid var(--amber)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 4 — Full fleet trial (Week 2-6)</div><div style="font-size:11px;color:var(--m)">All vehicles on new hardware. Weekly check-in. Safety event data reviewed vs legacy baseline. Old hardware decommissioned ONLY after conversion confirmed — never before.</div></div>
+    <div class="card" style="border-left:3px solid var(--green)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 5 — Conversion (Day 42-45)</div><div style="font-size:11px;color:var(--m)">Billing switches from legacy SKU to AI Dashcam Plus. Old hardware recalled. Contract amended. Salesforce closed-won. ROI summary delivered to fleet manager and Economic Buyer.</div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+    <div class="card-r"><div style="font-size:11px;font-weight:700;color:var(--red);margin-bottom:4px">Config protection is non-negotiable</div><div style="font-size:11px;color:var(--m);line-height:1.6">Existing hardware is live on revenue-generating vehicles. No config change without rollback plan, SE sign-off, and staged cutover. Revert capability maintained throughout the entire 45-day trial.</div></div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">SLAs</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--b1)"><span style="font-size:11px;color:var(--m)">Config audit</span><span class="pill pill-a">Day 0</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--b1)"><span style="font-size:11px;color:var(--m)">Shadow config</span><span class="pill pill-a">3 days</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--b1)"><span style="font-size:11px;color:var(--m)">Rollback SLA</span><span class="pill pill-r">2 hours</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0"><span style="font-size:11px;color:var(--m)">Trial duration</span><span class="pill pill-a">45 days</span></div>
+    </div>
+    <div class="card-g"><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">Rollback guarantee</div><div style="font-size:11px;color:var(--m)">Documented rollback approved before Day 1. Old hardware staged throughout. Revert within 2 hours at any point. Zero trial risk to revenue operations.</div></div>
+  </div>
+</div>
+<div id="pb-ex" style="height:100%;display:none;gap:12px">
+  <div style="flex:1.2;display:flex;flex-direction:column;gap:6px">
+    <div class="card-a"><div style="font-size:10px;font-weight:700;color:var(--amber);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Phase 2 only — designed now, activated after pilot</div><div style="font-size:11px;color:var(--m);line-height:1.6">Customer adds vehicles, op-codes, or extends to new regions. Lower config risk than Upgrade but higher scoping complexity. Regional connectivity and compliance checks required before trial begins.</div></div>
+    <div class="card" style="border-left:3px solid var(--green)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 1 — Scoping session (Day 0)</div><div style="font-size:11px;color:var(--m)">TSM and SE scope the expansion. Vehicles, regions, op-codes defined. Complexity scored against existing fleet baseline. Accepted whole or broken into phases.</div></div>
+    <div class="card" style="border-left:3px solid var(--green)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 2 — Regional readiness (Day 1-3)</div><div style="font-size:11px;color:var(--m)">Connectivity confirmed for target regions. Compliance requirements checked per area. Hardware availability confirmed for the new vehicle count.</div></div>
+    <div class="card" style="border-left:3px solid var(--green)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 3 — Phased vehicle onboarding (Day 4-14)</div><div style="font-size:11px;color:var(--m)">New vehicles added in batches of 10. Each batch monitored 48h before next batch. Existing fleet data and reporting completely isolated from trial activity.</div></div>
+    <div class="card" style="border-left:3px solid var(--green)"><div class="h3" style="font-size:11px;margin-bottom:3px">Step 4 — Full expansion trial (Week 3-8)</div><div style="font-size:11px;color:var(--m)">All vehicles onboarded. Usage compared vs pre-expansion baseline. ARR uplift calculated and shared with Economic Buyer before conversion prompt.</div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">SLAs</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--b1)"><span style="font-size:11px;color:var(--m)">Scoping session</span><span class="pill pill-g">Day 0</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--b1)"><span style="font-size:11px;color:var(--m)">Readiness check</span><span class="pill pill-g">3 days</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0"><span style="font-size:11px;color:var(--m)">Trial duration</span><span class="pill pill-g">60 days</span></div>
+    </div>
+    <div class="card-a"><div style="font-size:11px;font-weight:700;color:var(--amber);margin-bottom:4px">Why Phase 2 only</div><div style="font-size:11px;color:var(--m);line-height:1.6">Regional scoping and multi-location install coordination are not yet standardised. Designing the playbook now — activating only after Cross-sell and Upgrade pilot proves the foundation.</div></div>
+  </div>
+</div>
+</div>
+<script>
+function showPB(t){["cs","up","ex"].forEach(x=>{document.getElementById("pb-"+x).style.display=x===t?"flex":"none";document.getElementById("tb-"+x).classList.toggle("on",x===t);});}
+</script>
+</div>
+
+
+<!-- S8: MONDAY MORNING SIMULATION -->
+<div class="slide" id="s8">
+<div class="tbar"></div>
+<div class="eye">Trial Success Manager — Monday Morning</div>
+<div class="h2" style="margin-bottom:3px">Same person. Same job. <span class="rd">Completely different day.</span></div>
+<div class="sub">Click Play to watch Monday morning unfold — before and after. Every event is real. Every time is accurate.</div>
+<div style="flex:1;display:flex;gap:14px">
+  <div style="flex:1;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:7px 11px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);border-radius:8px">
+      <div style="width:7px;height:7px;border-radius:50%;background:var(--red)"></div>
+      <div style="font-size:11px;font-weight:700;color:var(--rlt)">BEFORE — No operating model</div>
+    </div>
+    <div id="before-events" style="overflow-y:auto;flex:1;padding-right:4px;display:flex;flex-direction:column;gap:0"></div>
+    <div id="before-end" style="display:none;margin-top:7px;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:8px 11px;font-size:11px;color:var(--rlt);font-weight:600">11:47am — First productive customer call started. 3h 47m of reactive chaos before a single conversation.</div>
+  </div>
+  <div style="width:1px;background:var(--b1)"></div>
+  <div style="flex:1;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:7px 11px;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.2);border-radius:8px">
+      <div style="width:7px;height:7px;border-radius:50%;background:var(--green)"></div>
+      <div style="font-size:11px;font-weight:700;color:var(--glt)">AFTER — Trial operating model live</div>
+    </div>
+    <div id="after-events" style="overflow-y:auto;flex:1;padding-right:4px;display:flex;flex-direction:column;gap:0"></div>
+    <div id="after-end" style="display:none;margin-top:7px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;padding:8px 11px;font-size:11px;color:var(--glt);font-weight:600">10:02am — All 7 trials reviewed, 2 escalations resolved, first check-in call done. Full situation awareness in under 2 hours.</div>
+  </div>
+</div>
+<div style="display:flex;gap:10px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--b1)">
+  <button class="fbtn" id="play-btn" onclick="playMonday()" style="padding:8px 20px;font-size:11px">&#9654; Play Monday Morning</button>
+  <button onclick="resetMonday()" style="background:transparent;border:1px solid var(--b2);color:var(--m);padding:8px 16px;border-radius:7px;font-size:11px;cursor:pointer;font-family:var(--f)">&#8635; Reset</button>
+  <div style="font-size:10px;color:var(--d);margin-left:8px">Events appear in real time. 7 events per side. Watch the difference.</div>
+</div>
+<style>
+.tev{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--b1);opacity:0;transform:translateY(5px);transition:opacity .4s ease,transform .4s ease}
+.tev.show{opacity:1;transform:translateY(0)}
+.tev-time{font-size:10px;font-family:var(--mono);color:var(--d);min-width:40px;margin-top:1px;flex-shrink:0}
+.tev-ic{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.tev-title{font-size:11px;font-weight:600;margin-bottom:2px}
+.tev-body{font-size:10px;color:var(--m);line-height:1.5}
+</style>
+<script>
+const bEvents=[
+  {time:"08:00",ic:"rgba(239,68,68,.2)",e:"📱",t:"Opens Slack — 3 unread from AEs",b:"AE 1: Did that trial get set up for Fletcher Logistics? AE 2: James Wilson is still asking about his dashcam. AE 3: Can you check if Apex trial is running? No Jira tickets. No Salesforce updates. No context."},
+  {time:"08:14",ic:"rgba(239,68,68,.2)",e:"🔍",t:"Trying to find which trials are active",b:"Opens spreadsheet last updated 11 days ago. Three rows say In Progress with no dates. Searches 47 unread emails with trial in the subject. Starts reconstructing the situation from scratch."},
+  {time:"08:38",ic:"rgba(239,68,68,.2)",e:"😞",t:"Discovers Fletcher trial expired Friday",b:"Nobody noticed. Hardware still on the trucks. Billing team has no record of a trial SKU. Customer was never notified. Emergency calls to Finance, customer, and AE required simultaneously."},
+  {time:"09:02",ic:"rgba(245,158,11,.2)",e:"📞",t:"Calls Finance about billing exposure",b:"We have no record of a trial tag on this account. Customer was billed during a period the product was meant to be free. Dispute process starts. 45-minute call."},
+  {time:"09:48",ic:"rgba(239,68,68,.2)",e:"🔧",t:"SE escalation — Apex config failure",b:"4 trucks offline. No rollback plan exists. No config audit was done before trial started. SE reverse-engineers the original config from memory."},
+  {time:"10:31",ic:"rgba(245,158,11,.2)",e:"📋",t:"Building kickoff doc from scratch",b:"New trial for Blue Horizon. Opens blank PowerPoint. No template. Reconstructs success criteria from a brief AE message. Estimates 90 minutes to produce something professional."},
+  {time:"11:22",ic:"rgba(239,68,68,.2)",e:"📧",t:"James Wilson emails — still waiting",b:"I requested this 3 weeks ago. Is this even happening? Four emails sent. No response after Day 3. Trial was never provisioned. Driver communication plan never existed."},
+];
+const aEvents=[
+  {time:"08:00",ic:"rgba(16,185,129,.2)",e:"📊",t:"Opens Salesforce — 7 trials, full picture",b:"Dashboard shows all trials: stage, days remaining, device online rate, driver usage rate, SLA status. Two amber flags visible. Zero surprises. Full context in 3 minutes."},
+  {time:"08:06",ic:"rgba(245,158,11,.2)",e:"⚠",t:"Two amber flags — auto-caught overnight",b:"Trial 1: Apex driver usage 38% at Day 14. Jira auto-ticket created. Trial 2: Blue Horizon 3 of 10 devices offline. Both caught automatically — no manual discovery required."},
+  {time:"08:14",ic:"rgba(16,185,129,.2)",e:"📞",t:"Calls Apex fleet manager — proactive",b:"Pre-populated coaching script with 14 days of safety events. Framing: your drivers are generating exoneration evidence. Driver adoption improves from 38% to 62% by end of call."},
+  {time:"08:32",ic:"rgba(16,185,129,.2)",e:"🔧",t:"Blue Horizon offline — SE already on it",b:"Jira auto-assigned to SE at 6am when devices went offline. SE has rollback plan on file. Config audit complete. Resolution underway. TSM confirms and updates Salesforce — 2 minutes."},
+  {time:"08:44",ic:"rgba(16,185,129,.2)",e:"✅",t:"Fletcher Logistics — auto-converted",b:"Conversion email sent Friday. Fletcher confirmed. Billing auto-updated. Salesforce: Closed Won. $32K ARR booked. TSM reviews and confirms — zero manual finance steps."},
+  {time:"09:08",ic:"rgba(16,185,129,.2)",e:"📋",t:"New intake — Blue Horizon cross-sell",b:"AE submitted Sunday. Jira ticket exists. Driver communication plan template ready. Kickoff doc pre-populated from fleet profile. TSM customises in 18 minutes instead of 90."},
+  {time:"09:52",ic:"rgba(16,185,129,.2)",e:"📈",t:"Weekly leadership report — already sent",b:"Auto-generated from Salesforce: 7 trials active, $218K ARR pipeline, 2 at-risk flagged, 1 conversion this week. Zero manual preparation. Leadership has numbers before stand-up."},
+];
+let playDone=false;
+function playMonday(){
+  if(playDone)return;playDone=true;
+  const btn=document.getElementById("play-btn");
+  btn.textContent="Playing...";btn.disabled=true;
+  const bc=document.getElementById("before-events");
+  const ac=document.getElementById("after-events");
+  bEvents.forEach((e,i)=>{
+    setTimeout(()=>{
+      const el=document.createElement("div");
+      el.className="tev";
+      el.innerHTML="<div class='tev-time'>"+e.time+"</div><div class='tev-ic' style='background:"+e.ic+"'>"+e.e+"</div><div><div class='tev-title'>"+e.t+"</div><div class='tev-body'>"+e.b+"</div></div>";
+      bc.appendChild(el);setTimeout(()=>el.classList.add("show"),40);bc.scrollTop=bc.scrollHeight;
+    },i*900);
+  });
+  aEvents.forEach((e,i)=>{
+    setTimeout(()=>{
+      const el=document.createElement("div");
+      el.className="tev";
+      el.innerHTML="<div class='tev-time'>"+e.time+"</div><div class='tev-ic' style='background:"+e.ic+"'>"+e.e+"</div><div><div class='tev-title'>"+e.t+"</div><div class='tev-body'>"+e.b+"</div></div>";
+      ac.appendChild(el);setTimeout(()=>el.classList.add("show"),40);ac.scrollTop=ac.scrollHeight;
+    },i*900+200);
+  });
+  setTimeout(()=>{
+    document.getElementById("before-end").style.display="block";
+    document.getElementById("after-end").style.display="block";
+    btn.textContent="&#9654; Play Monday Morning";btn.disabled=false;
+  },bEvents.length*900+800);
+}
+function resetMonday(){
+  playDone=false;
+  document.getElementById("before-events").innerHTML="";
+  document.getElementById("after-events").innerHTML="";
+  document.getElementById("before-end").style.display="none";
+  document.getElementById("after-end").style.display="none";
+  const btn=document.getElementById("play-btn");
+  btn.textContent="&#9654; Play Monday Morning";btn.disabled=false;
+}
+</script>
+</div>
+
+
+<!-- S9: PROJECT PLAN -->
+<div class="slide" id="s9">
+<div class="tbar"></div>
+<div class="eye">Project Plan</div>
+<div class="h2" style="margin-bottom:3px">4 phases · 5 epics · 12 sprints. <span class="gr">Critical path called out.</span></div>
+<div class="sub">Finance sign-off on billing guardrails is the single gate blocking the pilot. Everything else runs in parallel.</div>
+<div style="display:flex;gap:8px;margin-bottom:10px">
+  <button class="tab on" onclick="pmTab('gantt')" id="pt-gantt">Timeline</button>
+  <button class="tab" onclick="pmTab('epics')" id="pt-epics">Epics and Sprints</button>
+  <button class="tab" onclick="pmTab('res')" id="pt-res">Resources</button>
+</div>
+<div style="flex:1;overflow:hidden">
+<div id="pm-gantt" style="display:flex;flex-direction:column;gap:8px;height:100%;overflow-y:auto">
+  <div style="display:grid;grid-template-columns:160px 1fr;gap:8px;align-items:center;padding:0 4px">
+    <div style="font-size:9px;color:var(--d);font-weight:600;text-transform:uppercase;letter-spacing:1px">Phase</div>
+    <div style="display:flex">
+      <div style="flex:6;font-size:8px;color:var(--d);text-align:center;border-right:1px solid var(--b1);padding-bottom:3px">Weeks 1-6</div>
+      <div style="flex:6;font-size:8px;color:var(--d);text-align:center;border-right:1px solid var(--b1);padding-bottom:3px">Weeks 7-12</div>
+      <div style="flex:6;font-size:8px;color:var(--d);text-align:center;border-right:1px solid var(--b1);padding-bottom:3px">Weeks 13-18</div>
+      <div style="flex:6;font-size:8px;color:var(--d);text-align:center;padding-bottom:3px">Weeks 19-24</div>
+    </div>
+  </div>
+  <div id="gantt-rows"></div>
+  <div style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:8px;padding:9px 12px">
+    <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Critical path — Finance sign-off on billing guardrails</div>
+    <div style="font-size:11px;color:var(--m)">Must be completed by Week 3. Pilot cannot start without written Finance approval. Present to Finance in Week 2 — one week early. Escalation to Solutions Lead if delayed beyond 5 days.</div>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:2px">
+    <span style="display:flex;align-items:center;gap:4px;font-size:9px;color:var(--m)"><span style="width:10px;height:7px;background:var(--blue);border-radius:2px;display:inline-block"></span>Discovery</span>
+    <span style="display:flex;align-items:center;gap:4px;font-size:9px;color:var(--m)"><span style="width:10px;height:7px;background:var(--amber);border-radius:2px;display:inline-block"></span>Design</span>
+    <span style="display:flex;align-items:center;gap:4px;font-size:9px;color:var(--m)"><span style="width:10px;height:7px;background:var(--green);border-radius:2px;display:inline-block"></span>Pilot</span>
+    <span style="display:flex;align-items:center;gap:4px;font-size:9px;color:var(--m)"><span style="width:10px;height:7px;background:var(--purple);border-radius:2px;display:inline-block"></span>Scale</span>
+    <span style="display:flex;align-items:center;gap:4px;font-size:9px;color:var(--red)"><span style="width:10px;height:7px;background:var(--red);border-radius:2px;display:inline-block"></span>Critical gate</span>
+  </div>
+</div>
+<div id="pm-epics" style="display:none;height:100%;overflow-y:auto">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="card" style="border-left:3px solid var(--blue)"><div style="display:flex;align-items:center;gap:7px;margin-bottom:6px"><span class="pill pill-b">E1</span><span style="font-size:11px;font-weight:700">Discovery and Alignment</span><span style="font-size:9px;color:var(--d);margin-left:auto">Wks 1-4</span></div><div style="display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--m)"><div>S1 · Audit every TSM workaround and billing break point</div><div>S2 · Interview all 4 stakeholder groups</div><div>S2 · Document driver adoption failure modes per trial type</div></div></div>
+    <div class="card" style="border-left:3px solid var(--amber)"><div style="display:flex;align-items:center;gap:7px;margin-bottom:6px"><span class="pill pill-a">E2</span><span style="font-size:11px;font-weight:700">Playbook Design</span><span style="font-size:9px;color:var(--d);margin-left:auto">Wks 5-8</span></div><div style="display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--m)"><div>S3 · Design Cross-sell and Upgrade playbooks with hardware steps</div><div>S3 · Build MEDDIC scoring model for trial prioritisation</div><div>S4 · Salesforce pipeline design + RACI + governance cadence</div></div></div>
+    <div class="card" style="border-left:3px solid var(--red)"><div style="display:flex;align-items:center;gap:7px;margin-bottom:6px"><span class="pill pill-r">E3</span><span style="font-size:11px;font-weight:700">Safe Execution — Critical Path</span><span style="font-size:9px;color:var(--red);margin-left:auto">Wks 5-8</span></div><div style="display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--m)"><div>S3 · Design billing guardrail — present to Finance Week 3</div><div style="color:var(--rlt);font-weight:600">S3 · Finance written sign-off ← BLOCKER for pilot start</div><div>S4 · Config isolation protocol + rollback procedure</div></div></div>
+    <div class="card" style="border-left:3px solid var(--green)"><div style="display:flex;align-items:center;gap:7px;margin-bottom:6px"><span class="pill pill-g">E4</span><span style="font-size:11px;font-weight:700">Pilot Execution</span><span style="font-size:9px;color:var(--d);margin-left:auto">Wks 9-16</span></div><div style="display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--m)"><div>S5 · Onboard 5 pilot accounts — Cross-sell playbook</div><div>S6 · Onboard 5 pilot accounts — Upgrade playbook</div><div>S7-8 · Week 6 gate — below 30% = pause and fix</div></div></div>
+    <div class="card" style="border-left:3px solid var(--purple);grid-column:1/3"><div style="display:flex;align-items:center;gap:7px;margin-bottom:6px"><span class="pill pill-m" style="border-color:rgba(139,92,246,.4);color:var(--plt)">E5</span><span style="font-size:11px;font-weight:700">Scale — All trial types · All TSMs · Partners active · Billing automation</span><span style="font-size:9px;color:var(--d);margin-left:auto">Wks 17-24</span></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;font-size:10px;color:var(--m)"><div>S9 · Train all TSMs and SEs on playbooks</div><div>S10 · Activate Expansion trial type</div><div>S11 · Billing automation and auto-convert</div><div>S12 · Partner channel activated</div></div></div>
+  </div>
+</div>
+<div id="pm-res" style="display:none;height:100%;overflow-y:auto">
+  <div style="display:grid;grid-template-columns:140px repeat(4,1fr);gap:7px;align-items:center;margin-bottom:7px">
+    <div style="font-size:9px;color:var(--d);font-weight:700;text-transform:uppercase;letter-spacing:1px">Role</div>
+    <div style="font-size:9px;color:var(--blue);font-weight:700;text-align:center">Discovery</div>
+    <div style="font-size:9px;color:var(--amber);font-weight:700;text-align:center">Design</div>
+    <div style="font-size:9px;color:var(--green);font-weight:700;text-align:center">Pilot</div>
+    <div style="font-size:9px;color:var(--purple);font-weight:700;text-align:center">Scale</div>
+  </div>
+  <div id="res-rows"></div>
+  <div style="margin-top:9px;background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15);border-radius:8px;padding:8px 11px">
+    <div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">Binding constraint — Solutions Engineer capacity</div>
+    <div style="font-size:11px;color:var(--m)">Cap at 5 concurrent trials in pilot. Scoring model prioritises highest-value trials first. Each SE supports max 5 AEs. If SE bandwidth drops — pause new intakes before dropping trial quality.</div>
+  </div>
+</div>
+</div>
+<script>
+function pmTab(t){
+  ["gantt","epics","res"].forEach(x=>{
+    document.getElementById("pm-"+x).style.display="none";
+    document.getElementById("pt-"+x).classList.remove("on");
+  });
+  document.getElementById("pm-"+t).style.display=t==="gantt"?"flex":"block";
+  document.getElementById("pt-"+t).classList.add("on");
+  if(t==="gantt"&&!ganttDone)buildGantt();
+  if(t==="res"&&!resDone)buildRes();
+}
+const ganttItems=[
+  {label:"Discovery",sub:"Epic 1 · Audit + research",color:"var(--blue)",start:0,span:4},
+  {label:"Design",sub:"Epic 2 · Playbooks",color:"var(--amber)",start:4,span:4},
+  {label:"Safe Exec",sub:"Epic 3 · Critical path ⚠",color:"var(--red)",start:4,span:4},
+  {label:"Pilot",sub:"Epic 4 · 5-10 accounts",color:"var(--green)",start:8,span:8},
+  {label:"Wk6 Gate",sub:"30% conversion check",color:"var(--red)",start:12,span:1,gate:true},
+  {label:"Scale",sub:"Epic 5 · All trial types",color:"var(--purple)",start:16,span:8},
+];
+let ganttDone=false;
+function buildGantt(){
+  ganttDone=true;
+  const c=document.getElementById("gantt-rows");
+  ganttItems.forEach((d,i)=>{
+    const row=document.createElement("div");
+    row.style.cssText="display:grid;grid-template-columns:160px 1fr;gap:8px;align-items:center;margin-bottom:5px";
+    const lbl=document.createElement("div");
+    lbl.innerHTML="<div style='font-size:10px;font-weight:600;color:#fff'>"+d.label+"</div><div style='font-size:9px;color:var(--d)'>"+d.sub+"</div>";
+    const barW=document.createElement("div");
+    barW.style.cssText="position:relative;height:24px;background:var(--s2);border-radius:5px;overflow:hidden";
+    const fill=document.createElement("div");
+    fill.style.cssText="position:absolute;top:3px;height:18px;border-radius:3px;background:"+d.color+";left:"+((d.start/24)*100)+"%;width:0;transition:width .8s ease "+(i*.1)+"s;display:flex;align-items:center;padding-left:6px";
+    fill.innerHTML="<span style='font-size:8px;font-weight:700;color:rgba(255,255,255,.9);white-space:nowrap'>"+(d.span>1?d.label:"")+"</span>";
+    if(d.gate){fill.style.background="rgba(239,68,68,.85)";fill.style.border="2px solid var(--red)";}
+    barW.appendChild(fill);row.appendChild(lbl);row.appendChild(barW);c.appendChild(row);
+    setTimeout(()=>fill.style.width=((d.span/24)*100)+"%",120+i*60);
+  });
+}
+const resItems=[
+  {role:"Project Manager",d:100,de:80,p:70,s:60,note:"Programme lead — all governance"},
+  {role:"Solutions Lead",d:40,de:60,p:30,s:50,note:"Scope + partner sign-off"},
+  {role:"TSM Lead",d:20,de:40,p:80,s:60,note:"Pilot execution + check-ins"},
+  {role:"Solutions Eng.",d:10,de:50,p:70,s:40,note:"Config + install — binding constraint"},
+  {role:"Finance",d:30,de:70,p:10,s:10,note:"Billing gate — Week 3"},
+  {role:"Install Team",d:10,de:30,p:60,s:50,note:"Hardware deployment per trial"},
+  {role:"Partners",d:0,de:20,p:10,s:40,note:"Briefed pilot · active scale"},
+];
+const rcols=["var(--blue)","var(--amber)","var(--green)","var(--purple)"];
+let resDone=false;
+function buildRes(){
+  resDone=true;
+  const c=document.getElementById("res-rows");
+  resItems.forEach((d,i)=>{
+    const row=document.createElement("div");
+    row.style.cssText="display:grid;grid-template-columns:140px repeat(4,1fr);gap:7px;align-items:center;background:var(--s1);border:1px solid var(--b1);border-radius:7px;padding:6px 9px;margin-bottom:5px";
+    row.innerHTML="<div><div style='font-size:10px;font-weight:600;color:#fff'>"+d.role+"</div><div style='font-size:9px;color:var(--d)'>"+d.note+"</div></div>"+[d.d,d.de,d.p,d.s].map((v,j)=>"<div style='text-align:center'><div style='height:18px;background:var(--s2);border-radius:3px;overflow:hidden;margin-bottom:2px'><div style='height:100%;width:0;background:"+(v>60?rcols[j]:v>30?rcols[j]+"99":rcols[j]+"33")+";border-radius:3px;transition:width .8s ease "+(i*.08+j*.04)+"s' data-w='"+v+"' class='rb'></div></div><div style='font-size:9px;color:var(--m);font-weight:600'>"+v+"%</div></div>").join("");
+    c.appendChild(row);
+    setTimeout(()=>row.querySelectorAll(".rb").forEach(b=>b.style.width=b.dataset.w+"%"),180+i*70);
+  });
+}
+</script>
+</div>
+
+
+<!-- S10: RACI -->
+<div class="slide" id="s10">
+<div class="tbar"></div>
+<div class="eye">Stakeholders and RACI</div>
+<div class="h2" style="margin-bottom:3px">Who does what — and <span class="gr">how sign-off is obtained</span></div>
+<div class="sub">R = Responsible · A = Accountable · C = Consulted · I = Informed. Sign-off path explicit for every critical gate.</div>
+<div style="flex:1;display:flex;gap:12px">
+  <div style="flex:1.6;overflow-y:auto">
+    <table class="rtable">
+      <thead><tr>
+        <th style="text-align:left;min-width:140px">Activity</th>
+        <th>PM</th><th>Sol. Lead</th><th>TSM Lead</th><th>SE Lead</th><th>Finance</th><th>Install</th><th>Partners</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Discovery and audit</td><td class="rR">R</td><td class="rC">C</td><td class="rC">C</td><td class="rC">C</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td></tr>
+        <tr><td>Playbook design</td><td class="rA">A</td><td class="rR">R</td><td class="rC">C</td><td class="rC">C</td><td class="rI">I</td><td class="rC">C</td><td class="rC">C</td></tr>
+        <tr><td>Billing guardrail sign-off</td><td class="rC">C</td><td class="rA">A</td><td class="rI">I</td><td class="rI">I</td><td class="rR">R</td><td class="rI">I</td><td class="rI">I</td></tr>
+        <tr><td>Config isolation protocol</td><td class="rA">A</td><td class="rI">I</td><td class="rI">I</td><td class="rR">R</td><td class="rI">I</td><td class="rC">C</td><td class="rI">I</td></tr>
+        <tr><td>Hardware install coordination</td><td class="rI">I</td><td class="rI">I</td><td class="rA">A</td><td class="rC">C</td><td class="rI">I</td><td class="rR">R</td><td class="rI">I</td></tr>
+        <tr><td>Driver adoption plan</td><td class="rA">A</td><td class="rC">C</td><td class="rR">R</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td></tr>
+        <tr><td>Customer check-ins</td><td class="rI">I</td><td class="rC">C</td><td class="rR">R</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td></tr>
+        <tr><td>Partner briefing</td><td class="rA">A</td><td class="rR">R</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td><td class="rC">C</td></tr>
+        <tr><td>Salesforce pipeline</td><td class="rR">R</td><td class="rA">A</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td><td class="rI">I</td></tr>
+        <tr><td>Conversion and billing</td><td class="rI">I</td><td class="rA">A</td><td class="rR">R</td><td class="rI">I</td><td class="rC">C</td><td class="rI">I</td><td class="rC">C</td></tr>
+        <tr><td>Incident response</td><td class="rA">A</td><td class="rC">C</td><td class="rR">R</td><td class="rR">R</td><td class="rC">C</td><td class="rC">C</td><td class="rI">I</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px">Sign-off strategy</div>
+    <div class="card-r"><div style="font-size:11px;font-weight:700;color:var(--red);margin-bottom:5px">Finance — Week 3 hard deadline</div><div style="font-size:11px;color:var(--m);line-height:1.6">Billing guardrail design presented to Finance in Week 2 — one week early. Written approval required before pilot starts. Weekly Finance check-in from Week 1. Escalation to Solutions Lead if delayed beyond 5 days.</div><div style="margin-top:7px"><span class="pill pill-r">Week 3 hard deadline</span></div></div>
+    <div class="card-b"><div style="font-size:11px;font-weight:700;color:var(--blt);margin-bottom:5px">Product team — config isolation (Week 2)</div><div style="font-size:11px;color:var(--m);line-height:1.6">Feature flag availability confirmed with Product. Config isolation validated against roadmap. No trial model built on assumptions about product capabilities we do not have.</div><div style="margin-top:7px"><span class="pill pill-b">Week 2 review</span></div></div>
+    <div class="card-g"><div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:5px">Partners — end of Pilot phase</div><div style="font-size:11px;color:var(--m);line-height:1.6">Partner briefing pack delivered at pilot end. Role, escalation path, and commission model defined before Scale phase activates the partner channel.</div><div style="margin-top:7px"><span class="pill pill-g">End of Phase 3</span></div></div>
+  </div>
+</div>
+</div>
+
+
+<!-- S11: RISKS + INCIDENT RESPONSE -->
+<div class="slide" id="s11">
+<div class="tbar"></div>
+<div class="eye">Risks, Mitigation, and Incident Response</div>
+<div class="h2" style="margin-bottom:3px">Anticipated risks — <span class="am">mitigated before they happen.</span></div>
+<div class="sub">Click any risk to expand the mitigation. Incident response protocol is live from Day 1 of pilot.</div>
+<div style="flex:1;display:flex;gap:12px">
+  <div style="flex:1.4;display:flex;flex-direction:column;gap:5px;overflow-y:auto">
+    <div class="card" id="r1" style="cursor:pointer;border-left:3px solid var(--red)" onclick="expandRisk(1)">
+      <div style="display:flex;align-items:center;gap:8px"><div class="ibox ibox-r" style="width:26px;height:26px;border-radius:6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="h3" style="font-size:11px;flex:1">Finance does not approve billing guardrails in time</div><span class="pill pill-r" style="font-size:9px">Critical</span></div>
+      <div id="rm1" style="font-size:11px;color:var(--m);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s;margin-top:0">Present design to Finance in Week 2 — one week early. Weekly Finance check-in from Week 1. Escalation path to Solutions Lead if delayed. Pilot cannot start without written sign-off. No exceptions.</div>
+    </div>
+    <div class="card" id="r2" style="cursor:pointer;border-left:3px solid var(--red)" onclick="expandRisk(2)">
+      <div style="display:flex;align-items:center;gap:8px"><div class="ibox ibox-r" style="width:26px;height:26px;border-radius:6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="h3" style="font-size:11px;flex:1">Config change causes incident on live vehicle fleet</div><span class="pill pill-r" style="font-size:9px">Critical</span></div>
+      <div id="rm2" style="font-size:11px;color:var(--m);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s;margin-top:0">Config isolation mandatory for every trial. Rollback plan documented and approved before Day 1. Staged cutover — 2-3 vehicles first, monitor 48h before expanding. Incident response playbook pre-written. SE cannot proceed without checklist sign-off.</div>
+    </div>
+    <div class="card" id="r3" style="cursor:pointer;border-left:3px solid var(--red)" onclick="expandRisk(3)">
+      <div style="display:flex;align-items:center;gap:8px"><div class="ibox ibox-a" style="width:26px;height:26px;border-radius:6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div class="h3" style="font-size:11px;flex:1">Drivers resist AI dashcams — trial fails despite successful install</div><span class="pill pill-r" style="font-size:9px">Critical</span></div>
+      <div id="rm3" style="font-size:11px;color:var(--m);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s;margin-top:0">Driver communication plan delivered before hardware ships — not after. Frame as protection: footage exonerates in 49% of litigation. Monitor usage weekly. If below 50% at Day 14 — proactive coaching call triggered. Target 85%+ adoption before conversion prompt.</div>
+    </div>
+    <div class="card" id="r4" style="cursor:pointer;border-left:3px solid var(--amber)" onclick="expandRisk(4)">
+      <div style="display:flex;align-items:center;gap:8px"><div class="ibox ibox-a" style="width:26px;height:26px;border-radius:6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="h3" style="font-size:11px;flex:1">TSMs bypass the new intake process</div><span class="pill pill-a" style="font-size:9px">High</span></div>
+      <div id="rm4" style="font-size:11px;color:var(--m);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s;margin-top:0">TSMs involved in playbook design — not just recipients. Mandatory training before pilot. First 3 intakes co-completed with PM support. No trial provisioned without Jira ticket. Non-compliance escalated to Solutions Lead.</div>
+    </div>
+    <div class="card" id="r5" style="cursor:pointer;border-left:3px solid var(--amber)" onclick="expandRisk(5)">
+      <div style="display:flex;align-items:center;gap:8px"><div class="ibox ibox-a" style="width:26px;height:26px;border-radius:6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="h3" style="font-size:11px;flex:1">Solutions Engineer capacity — hardware installs compound</div><span class="pill pill-a" style="font-size:9px">High</span></div>
+      <div id="rm5" style="font-size:11px;color:var(--m);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s;margin-top:0">Cap at 5 concurrent trials in pilot. Scoring model prioritises highest-value trials. If SE bandwidth drops — pause new intakes. Install team scoped separately from SE config work to reduce bottleneck.</div>
+    </div>
+    <div class="card" id="r6" style="cursor:pointer;border-left:3px solid var(--blue)" onclick="expandRisk(6)">
+      <div style="display:flex;align-items:center;gap:8px"><div class="ibox ibox-b" style="width:26px;height:26px;border-radius:6px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="h3" style="font-size:11px;flex:1">Pilot conversion rate below 30% at Week 6</div><span class="pill pill-b" style="font-size:9px">Medium</span></div>
+      <div id="rm6" style="font-size:11px;color:var(--m);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .4s;margin-top:0">Week 6 is a hard gate. Below 30% = pause, root cause analysis, playbook amendment before Scale phase approval. Samsara benchmark after standardisation: 80%. Our pilot target: 65%.</div>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px">Incident response — live from Day 1</div>
+    <div class="card-r">
+      <div style="font-size:11px;font-weight:700;color:var(--rlt);margin-bottom:7px">If a trial breaks mid-flight</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;gap:8px;align-items:flex-start;font-size:11px"><div style="width:18px;height:18px;border-radius:50%;background:rgba(239,68,68,.2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--red);flex-shrink:0">1</div><div><b style="color:#fff">Within 30 minutes:</b> TSM calls customer. SE initiates rollback if config-related. PM notified. Salesforce flagged At Risk.</div></div>
+        <div style="display:flex;gap:8px;align-items:flex-start;font-size:11px"><div style="width:18px;height:18px;border-radius:50%;background:rgba(239,68,68,.2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--red);flex-shrink:0">2</div><div><b style="color:#fff">Within 2 hours:</b> Rollback completed. Customer update sent. Root cause documented in Jira. Solutions Lead briefed.</div></div>
+        <div style="display:flex;gap:8px;align-items:flex-start;font-size:11px"><div style="width:18px;height:18px;border-radius:50%;background:rgba(239,68,68,.2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--red);flex-shrink:0">3</div><div><b style="color:#fff">Within 24 hours:</b> Full incident report. Billing correction if needed — Finance notified. Make-good plan agreed with customer.</div></div>
+        <div style="display:flex;gap:8px;align-items:flex-start;font-size:11px"><div style="width:18px;height:18px;border-radius:50%;background:rgba(239,68,68,.2);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--red);flex-shrink:0">4</div><div><b style="color:#fff">Within 48 hours:</b> Playbook updated. PM presents to leadership. Repeat prevention documented in Confluence.</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Escalation path</div>
+      <div style="font-size:11px;color:var(--m);line-height:1.8">Risk raised → PM assesses within 24h → Critical: Solutions Lead same day → Leadership if unresolved after 48h</div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- S12: GOVERNANCE -->
+<div class="slide" id="s12">
+<div class="tbar"></div>
+<div class="eye">Governance and Communication</div>
+<div class="h2" style="margin-bottom:3px">Three cadences. One source of truth. <span class="gr">No surprises.</span></div>
+<div class="sub">Salesforce is the single source of truth. If it is not in Salesforce — it does not exist.</div>
+<div style="flex:1;display:flex;gap:12px">
+  <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px">Governance cadences</div>
+    <div class="card-b"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="ibox ibox-b" style="width:28px;height:28px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="h3" style="font-size:12px">Weekly trial health review</div><div style="font-size:9px;color:var(--m)">Every Monday · 30 min · TSMs + PM</div></div></div><div style="font-size:11px;color:var(--m);line-height:1.6">All active trials reviewed. At-risk accounts flagged. SLA compliance checked. Driver adoption rates reviewed. Hardware install status confirmed. Escalations raised before they become incidents.</div></div>
+    <div class="card-b"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="ibox ibox-b" style="width:28px;height:28px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="h3" style="font-size:12px">Fortnightly programme sync</div><div style="font-size:9px;color:var(--m)">Alt Wednesdays · 45 min · All stakeholders</div></div></div><div style="font-size:11px;color:var(--m);line-height:1.6">Phase progress. Risk register reviewed. Decisions logged. Blockers escalated. Partner update included from Phase 3 onwards.</div></div>
+    <div class="card-b"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div class="ibox ibox-b" style="width:28px;height:28px;border-radius:7px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div><div class="h3" style="font-size:12px">Monthly leadership report</div><div style="font-size:9px;color:var(--m)">First Monday · Auto-generated from Salesforce</div></div></div><div style="font-size:11px;color:var(--m);line-height:1.6">Pipeline value. Conversion rate by trial type. ARR booked. Cost to serve per trial. Driver adoption rates. Zero manual preparation required.</div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px">Decision framework and channels</div>
+    <div class="card-g"><div style="font-size:11px;font-weight:700;color:var(--green);margin-bottom:7px">Salesforce — single source of truth</div><div style="font-size:11px;color:var(--m);line-height:1.6">Every trial: stage, owner, trial type, ARR, days remaining, driver adoption rate, hardware install status. If it is not in Salesforce — it does not exist.</div></div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Decision-making</div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;align-items:center;gap:7px"><span class="pill pill-b">PM</span><span style="font-size:11px;color:var(--m)">Day-to-day process decisions</span></div>
+        <div style="display:flex;align-items:center;gap:7px"><span class="pill pill-g">Solutions Lead</span><span style="font-size:11px;color:var(--m)">Scope changes and critical escalations</span></div>
+        <div style="display:flex;align-items:center;gap:7px"><span class="pill pill-r">Leadership</span><span style="font-size:11px;color:var(--m)">Phase gate approvals and budget</span></div>
+      </div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Communication channels</div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;gap:7px;align-items:center"><span class="pill pill-m">Slack</span><span style="font-size:11px;color:var(--m)">Day-to-day flags and quick updates</span></div>
+        <div style="display:flex;gap:7px;align-items:center"><span class="pill pill-m">Jira</span><span style="font-size:11px;color:var(--m)">Task tracking, SLA monitoring, risk log</span></div>
+        <div style="display:flex;gap:7px;align-items:center"><span class="pill pill-m">Salesforce</span><span style="font-size:11px;color:var(--m)">Trial pipeline and leadership reporting</span></div>
+        <div style="display:flex;gap:7px;align-items:center"><span class="pill pill-m">Confluence</span><span style="font-size:11px;color:var(--m)">Playbooks, SOPs, decisions, incident log</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- S13: LIVE INTAKE DEMO -->
+<div class="slide" id="s13">
+<div class="tbar"></div>
+<div class="eye">Live Demo — Trial Intake System</div>
+<div class="h2" style="margin-bottom:3px">Submit a trial request. <span class="gr">Watch three automations fire.</span></div>
+<div class="sub">This is what replaces the Slack message, the email thread, and the spreadsheet row. Submit and watch what happens.</div>
+<div style="flex:1;display:flex;gap:14px">
+  <div style="flex:1;background:var(--s1);border:1px solid var(--b2);border-radius:12px;padding:18px">
+    <div style="font-size:11px;font-weight:700;margin-bottom:14px;color:var(--blt)">New Trial Request</div>
+    <div class="frow"><div class="flabel">Account Name</div><input class="finput" id="fi-acct" type="text" placeholder="e.g. Fletcher Logistics Inc" value="Fletcher Logistics"/></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="frow"><div class="flabel">Trial Type</div><select class="finput" id="fi-type"><option value="cross">Cross-sell</option><option value="upgrade">Upgrade</option><option value="expansion">Expansion</option></select></div>
+      <div class="frow"><div class="flabel">Product</div><select class="finput" id="fi-prod"><option>AI Dashcam Plus</option><option>Fleet Management</option><option>Motive Card</option><option>Driver App</option></select></div>
+      <div class="frow"><div class="flabel">Vehicle Count</div><input class="finput" id="fi-veh" type="number" placeholder="Number of vehicles" value="45"/></div>
+      <div class="frow"><div class="flabel">Driver Count</div><input class="finput" id="fi-drv" type="number" placeholder="Number of drivers" value="38"/></div>
+      <div class="frow"><div class="flabel">Est. ARR Uplift</div><input class="finput" id="fi-arr" type="text" placeholder="e.g. $48,000" value="$48,000"/></div>
+      <div class="frow"><div class="flabel">Economic Buyer Confirmed</div><select class="finput" id="fi-eb"><option>Yes — VP Operations</option><option>No — still identifying</option><option>Partially confirmed</option></select></div>
+    </div>
+    <div class="frow"><div class="flabel">Champion</div><input class="finput" id="fi-champ" type="text" placeholder="Champion name and role" value="James Wilson, Fleet Manager"/></div>
+    <div class="frow"><div class="flabel">Identified pain in adjacent workflow</div><input class="finput" id="fi-pain" type="text" placeholder="What problem is this trial solving?" value="Driver coaching currently manual — no footage for exoneration"/></div>
+    <button class="fbtn" onclick="submitDemo()" style="width:100%;margin-top:4px">Submit Trial Request</button>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1.5px;text-transform:uppercase">What fires on submit</div>
+    <div id="demo-r1" class="card" style="border-left:3px solid var(--green);opacity:.3;transition:opacity .5s">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div class="ibox ibox-g" style="width:26px;height:26px;border-radius:6px;font-size:12px">✓</div><div style="font-size:12px;font-weight:700">Customer confirmation sent</div></div>
+      <div id="demo-r1-body" style="font-size:11px;color:var(--m);line-height:1.6">Trial request received. TSM assigned. Hardware ships within 5 business days.</div>
+    </div>
+    <div id="demo-r2" class="card" style="border-left:3px solid var(--amber);opacity:.3;transition:opacity .5s">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div class="ibox ibox-a" style="width:26px;height:26px;border-radius:6px;font-size:11px;font-weight:800">J</div><div style="font-size:12px;font-weight:700">Jira ticket created automatically</div></div>
+      <div id="demo-r2-body" style="font-size:11px;color:var(--m);line-height:1.6;font-family:var(--mono)">Loading...</div>
+    </div>
+    <div id="demo-r3" class="card" style="border-left:3px solid var(--blue);opacity:.3;transition:opacity .5s">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div class="ibox ibox-b" style="width:26px;height:26px;border-radius:6px;font-size:12px">SF</div><div style="font-size:12px;font-weight:700">Salesforce stage updated</div></div>
+      <div id="demo-r3-body" style="font-size:11px;color:var(--m);line-height:1.6">Loading...</div>
+    </div>
+    <div id="demo-score" class="card-b" style="opacity:.3;transition:opacity .5s">
+      <div style="font-size:10px;font-weight:700;color:var(--blt);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px">MEDDIC Score</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap" id="demo-meddic"></div>
+    </div>
+  </div>
+</div>
+<script>
+function submitDemo(){
+  const acct=document.getElementById("fi-acct").value||"Account";
+  const type=document.getElementById("fi-type").value;
+  const prod=document.getElementById("fi-prod").value;
+  const veh=document.getElementById("fi-veh").value||"?";
+  const drv=document.getElementById("fi-drv").value||"?";
+  const arr=document.getElementById("fi-arr").value||"?";
+  const eb=document.getElementById("fi-eb").value;
+  const tLabel=type==="cross"?"Cross-sell":type==="upgrade"?"Upgrade":"Expansion";
+  const tid="TRIAL-"+Math.floor(2800+Math.random()*200);
+  setTimeout(()=>{
+    document.getElementById("demo-r1").style.opacity="1";
+    document.getElementById("demo-r1-body").textContent=acct+" — "+tLabel+" trial confirmed. TSM assigned. "+prod+" hardware ships within 5 business days. Driver communication plan will be sent before hardware arrives.";
+    n1Show();
+  },400);
+  setTimeout(()=>{
+    document.getElementById("demo-r2").style.opacity="1";
+    document.getElementById("demo-r2-body").innerHTML="<span style='color:var(--blt);font-weight:700'>"+tid+"</span> created<br>Priority: P2 · Type: "+tLabel+"<br>Assignee: Trial Success Manager<br>SLA: 24h response · "+veh+" vehicles · "+drv+" drivers<br>48h SLA clock started";
+    n2Show();
+  },900);
+  setTimeout(()=>{
+    document.getElementById("demo-r3").style.opacity="1";
+    document.getElementById("demo-r3-body").textContent=acct+" · Stage: Trial Active · "+tLabel+" · "+prod+" · "+arr+" ARR · "+veh+" vehicles · "+drv+" drivers · Economic Buyer: "+eb;
+    n3Show();
+  },1400);
+  setTimeout(()=>{
+    document.getElementById("demo-score").style.opacity="1";
+    const ebC=eb.includes("Yes")?10:eb.includes("Partial")?6:3;
+    const dims=[{l:"M — Metrics",v:9},{l:"E — Econ Buyer",v:ebC},{l:"D — Decision",v:8},{l:"D — Champion",v:9},{l:"I — Pain",v:8},{l:"C — Competition",v:7}];
+    const total=dims.reduce((s,d)=>s+d.v,0);
+    const avg=Math.round(total/dims.length*10)/10;
+    const color=avg>=7?"var(--green)":avg>=5?"var(--amber)":"var(--red)";
+    document.getElementById("demo-meddic").innerHTML=dims.map(d=>"<div style='text-align:center'><div style='font-size:11px;font-weight:800;color:"+color+"'>"+d.v+"</div><div style='font-size:8px;color:var(--d);margin-top:1px'>"+d.l+"</div></div>").join("")+"<div style='text-align:center;border-left:1px solid var(--b2);padding-left:10px'><div style='font-size:14px;font-weight:800;color:"+color+"'>"+avg+"<span style='font-size:9px'>/10</span></div><div style='font-size:8px;color:var(--d);margin-top:1px'>"+(avg>=7?"Fast-track start":"Review before start")+"</div></div>";
+  },1800);
+}
+function n1Show(){const n=document.getElementById("n1");n.classList.add("show");setTimeout(()=>n.classList.remove("show"),3500);}
+function n2Show(){const n=document.getElementById("n2");n.classList.add("show");setTimeout(()=>n.classList.remove("show"),3500);}
+function n3Show(){const n=document.getElementById("n3");n.classList.add("show");setTimeout(()=>n.classList.remove("show"),3500);}
+</script>
+</div>
+
+
+<!-- S14: METRICS -->
+<div class="slide" id="s14">
+<div class="tbar"></div>
+<div class="eye">Success Metrics and Economics</div>
+<div class="h2" style="margin-bottom:3px">How we know <span class="gr">if it worked</span> — and if it pays</div>
+<div class="sub">Six metrics. Real benchmarks. Cost to serve modelled per trial type. Click metrics to animate.</div>
+<div style="flex:1;display:flex;gap:12px">
+  <div style="flex:1.4;display:flex;flex-direction:column;gap:5px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px">Six metrics</div>
+    <div class="card" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="animM(1)"><div class="ibox ibox-g" style="width:26px;height:26px;border-radius:7px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div style="flex:1"><div style="font-size:11px;font-weight:600">Time to trial start</div><div style="font-size:9px;color:var(--d)">18 days → 5 days · from request to hardware on vehicle</div></div><div class="mbar-w" style="width:90px"><div class="mbar" id="m1" style="background:var(--green)"></div></div><div style="font-size:12px;font-weight:800;color:var(--green);min-width:32px;text-align:right">5d</div></div>
+    <div class="card" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="animM(2)"><div class="ibox ibox-g" style="width:26px;height:26px;border-radius:7px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div style="flex:1"><div style="font-size:11px;font-weight:600">Trial to paid conversion rate</div><div style="font-size:9px;color:var(--d)">Pilot target 65% · Samsara benchmark after standardisation: 80%</div></div><div class="mbar-w" style="width:90px"><div class="mbar" id="m2" style="background:var(--green)"></div></div><div style="font-size:12px;font-weight:800;color:var(--green);min-width:32px;text-align:right">65%</div></div>
+    <div class="card" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="animM(3)"><div class="ibox ibox-r" style="width:26px;height:26px;border-radius:7px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div style="flex:1"><div style="font-size:11px;font-weight:600">Billing accuracy rate</div><div style="font-size:9px;color:var(--d)">Zero mis-billing incidents · billing flag on every trial from Day 1</div></div><div class="mbar-w" style="width:90px"><div class="mbar" id="m3" style="background:var(--green)"></div></div><div style="font-size:12px;font-weight:800;color:var(--green);min-width:32px;text-align:right">100%</div></div>
+    <div class="card" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="animM(4)"><div class="ibox ibox-a" style="width:26px;height:26px;border-radius:7px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div style="flex:1"><div style="font-size:11px;font-weight:600">Driver adoption rate at conversion</div><div style="font-size:9px;color:var(--d)">ATRI baseline 2.24/10 → target 85%+ · proactive plan per trial</div></div><div class="mbar-w" style="width:90px"><div class="mbar" id="m4" style="background:var(--amber)"></div></div><div style="font-size:12px;font-weight:800;color:var(--amber);min-width:32px;text-align:right">85%</div></div>
+    <div class="card" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="animM(5)"><div class="ibox ibox-b" style="width:26px;height:26px;border-radius:7px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div style="flex:1"><div style="font-size:11px;font-weight:600">ARR from converted trials</div><div style="font-size:9px;color:var(--d)">Pilot monthly run rate target · expands at scale</div></div><div class="mbar-w" style="width:90px"><div class="mbar" id="m5" style="background:var(--blue)"></div></div><div style="font-size:12px;font-weight:800;color:var(--blt);min-width:32px;text-align:right">$200K</div></div>
+    <div class="card" style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="animM(6)"><div class="ibox ibox-p" style="width:26px;height:26px;border-radius:7px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><div style="flex:1"><div style="font-size:11px;font-weight:600">Salesforce pipeline visibility</div><div style="font-size:9px;color:var(--d)">All trials visible to leadership · auto-report weekly</div></div><div class="mbar-w" style="width:90px"><div class="mbar" id="m6" style="background:var(--purple)"></div></div><div style="font-size:12px;font-weight:800;color:var(--plt);min-width:32px;text-align:right">100%</div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px">Cost to serve — break-even framing</div>
+    <div class="card">
+      <div style="font-size:11px;font-weight:700;margin-bottom:7px">Cost per trial type (pilot estimate)</div>
+      <div style="background:var(--s2);border-radius:7px;padding:9px 11px;margin-bottom:7px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;font-weight:600">Cross-sell trial</span><span style="font-size:13px;font-weight:800;color:var(--green)">~$900</span></div><div style="font-size:10px;color:var(--d)">4h SE · 2h TSM · hardware shipping · driver communication</div><div style="font-size:10px;color:var(--glt);margin-top:2px">Break-even: 2% conversion on $45K ARR expansion deal</div></div>
+      <div style="background:var(--s2);border-radius:7px;padding:9px 11px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;font-weight:600">Upgrade trial</span><span style="font-size:13px;font-weight:800;color:var(--amber)">~$1,900</span></div><div style="font-size:10px;color:var(--d)">12h SE (audit + staged cutover) · install logistics · driver plan</div><div style="font-size:10px;color:var(--alt);margin-top:2px">Break-even: 4% conversion — pilot target is 65%</div></div>
+    </div>
+    <div class="card-g">
+      <div style="font-size:10px;font-weight:700;color:var(--green);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px">At scale — 300 accounts</div>
+      <div style="display:flex;gap:10px">
+        <div style="text-align:center;flex:1"><div style="font-size:20px;font-weight:800;color:var(--green)">$2.4M</div><div style="font-size:9px;color:var(--d);margin-top:2px">Pipeline unlocked</div></div>
+        <div style="text-align:center;flex:1"><div style="font-size:20px;font-weight:800;color:var(--blue)">$0.20</div><div style="font-size:9px;color:var(--d);margin-top:2px">Per $1 expansion ARR</div></div>
+        <div style="text-align:center;flex:1"><div style="font-size:20px;font-weight:800;color:var(--plt)">126%</div><div style="font-size:9px;color:var(--d);margin-top:2px">Large customer NDR</div></div>
+      </div>
+    </div>
+    <div class="card"><div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Pilot success gate</div><div style="font-size:11px;color:var(--m);line-height:1.6">Below 30% conversion at Week 6 = pause. Root cause analysis before Scale phase approval. We do not scale a model that has not proven itself.</div></div>
+  </div>
+</div>
+</div>
+
+
+<!-- S15: AI-POWERED FUTURE ROADMAP -->
+<div class="slide" id="s15">
+<div class="tbar"></div>
+<div class="eye">12–24 Month Vision — Grounded in What AI Can Actually Deliver</div>
+<div class="h2" style="margin-bottom:3px">The System We Build in 24 Weeks <span class="gr">Becomes the Foundation</span> for What Comes Next</div>
+<div class="sub">Every initiative below is technically achievable with Motive's existing data infrastructure, Salesforce ecosystem, and AI Dashcam telemetry. No speculative technology — only applied automation on data we already own.</div>
+<div style="flex:1;display:flex;gap:12px">
+
+  <!-- LEFT: Timeline phases -->
+  <div style="flex:1.1;display:flex;flex-direction:column;gap:8px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px">Build in phases — each unlocks the next</div>
+
+    <!-- Phase A: Now -->
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0;flex-shrink:0">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0">01</div>
+        <div style="width:1px;flex:1;background:linear-gradient(to bottom,var(--blue),rgba(37,99,235,.2));min-height:30px;margin-top:3px"></div>
+      </div>
+      <div class="card-b" style="flex:1;padding:10px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div style="font-size:11px;font-weight:700;color:#fff">Now — Weeks 1–24 · Standardise</div>
+          <span class="pill pill-b">In scope</span>
+        </div>
+        <div style="font-size:10px;color:var(--m);line-height:1.6">Playbooks, MEDDIC gate, driver adoption plans, Salesforce as single source, billing isolation. The operating model that eliminates manual chaos.</div>
+      </div>
+    </div>
+
+    <!-- Phase B: Months 6-12 -->
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0;flex-shrink:0">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0">02</div>
+        <div style="width:1px;flex:1;background:linear-gradient(to bottom,var(--green),rgba(16,185,129,.2));min-height:30px;margin-top:3px"></div>
+      </div>
+      <div class="card-g" style="flex:1;padding:10px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div style="font-size:11px;font-weight:700;color:#fff">Months 6–12 · Predict</div>
+          <span class="pill pill-g">AI Layer 1</span>
+        </div>
+        <div style="font-size:10px;color:var(--m);line-height:1.6"><b style="color:#fff">Trial health scoring:</b> ML model trained on pilot cohort data — safety score velocity, device uptime, driver login rate, support ticket volume — outputs a 0–100 health score per active trial updated daily. At-risk trials surfaced automatically before the TSM's Monday call, not after.<br><span style="color:var(--glt);margin-top:3px;display:block">Feasibility: fully buildable on Motive's existing Snowflake + Salesforce stack with a data analyst and a PM sprint.</span></div>
+      </div>
+    </div>
+
+    <!-- Phase C: Months 12-18 -->
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:0;flex-shrink:0">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0">03</div>
+        <div style="width:1px;flex:1;background:linear-gradient(to bottom,var(--purple),rgba(139,92,246,.2));min-height:30px;margin-top:3px"></div>
+      </div>
+      <div style="background:rgba(139,92,246,.07);border:1px solid rgba(139,92,246,.22);border-radius:12px;flex:1;padding:10px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div style="font-size:11px;font-weight:700;color:#fff">Months 12–18 · Expand Intelligently</div>
+          <span class="pill" style="background:rgba(139,92,246,.15);color:#C4B5FD;border:1px solid rgba(139,92,246,.3)">AI Layer 2</span>
+        </div>
+        <div style="font-size:10px;color:var(--m);line-height:1.6"><b style="color:#fff">AI expansion signal detection:</b> Cross-reference dashcam safety event frequency, ELD hours, fleet size changes, and support patterns to flag the 50 most expansion-ready accounts each quarter — before the AE identifies them. Prioritised list delivered to TSMs every Monday with suggested trial type and estimated ARR uplift.<br><span style="color:var(--plt);margin-top:3px;display:block">Feasibility: Motive's AI Dashcam Plus already processes 30+ models at edge. Telemetry already flows to data lake. Signal modelling is a data science project, not a platform build.</span></div>
+      </div>
+    </div>
+
+    <!-- Phase D: Months 18-24 -->
+    <div style="display:flex;gap:10px;align-items:flex-start">
+      <div style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0891B2,#22D3EE);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff"></div>
+      <div style="background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.2);border-radius:12px;flex:1;padding:10px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <div style="font-size:11px;font-weight:700;color:#fff">Months 18–24 · Automate</div>
+          <span class="pill" style="background:rgba(34,211,238,.12);color:#67E8F9;border:1px solid rgba(34,211,238,.25)">AI Layer 3</span>
+        </div>
+        <div style="font-size:10px;color:var(--m);line-height:1.6"><b style="color:#fff">Auto-conversion and partner-led trials:</b> Accounts meeting all conversion criteria — health score 80+, champion confirmed, ROI above threshold — receive an automated commercial proposal from Salesforce, with TSM as reviewer rather than author. Partner-certified resellers run trials using the same playbook infrastructure independently, with Motive oversight only at the MEDDIC gate.<br><span style="color:#67E8F9;margin-top:3px;display:block">Feasibility: requires only Salesforce CPQ automation + partner portal — both existing Motive capabilities.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Projected impact -->
+  <div style="flex:.8;display:flex;flex-direction:column;gap:9px">
+    <div style="font-size:10px;font-weight:700;color:var(--d);letter-spacing:2px;text-transform:uppercase;margin-bottom:2px">What this unlocks — per phase</div>
+
+    <div class="card" style="padding:11px 13px">
+      <div style="font-size:9px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 02 — Trial Health AI</div>
+      <div style="display:flex;gap:12px;margin-bottom:5px">
+        <div style="text-align:center;flex:1"><div style="font-size:18px;font-weight:800;color:var(--green)">+15%</div><div style="font-size:8px;color:var(--d);margin-top:1px">Conversion lift from early intervention</div></div>
+        <div style="text-align:center;flex:1"><div style="font-size:18px;font-weight:800;color:var(--blue)">72h</div><div style="font-size:8px;color:var(--d);margin-top:1px">Earlier at-risk flag vs manual review</div></div>
+      </div>
+      <div style="font-size:10px;color:var(--m);line-height:1.5">TSM capacity increases from 8 to 14 concurrent trials without headcount increase. Samsara achieved top-50 management post-standardisation — Motive reaches top-100 with AI health scoring layered on top.</div>
+    </div>
+
+    <div class="card" style="padding:11px 13px">
+      <div style="font-size:9px;font-weight:700;color:var(--purple);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 03 — Expansion Signal AI</div>
+      <div style="display:flex;gap:12px;margin-bottom:5px">
+        <div style="text-align:center;flex:1"><div style="font-size:18px;font-weight:800;color:var(--plt)">50</div><div style="font-size:8px;color:var(--d);margin-top:1px">Proactive accounts per quarter</div></div>
+        <div style="text-align:center;flex:1"><div style="font-size:18px;font-weight:800;color:var(--amber)">+$1.2M</div><div style="font-size:8px;color:var(--d);margin-top:1px">Est. incremental ARR per quarter</div></div>
+      </div>
+      <div style="font-size:10px;color:var(--m);line-height:1.5">Motive's telematics data is the competitive moat. Samsara cannot replicate signals from 1.3M Motive drivers. This is where incumbency becomes structural advantage — the longer customers stay, the more precisely AI can predict their next expansion.</div>
+    </div>
+
+    <div class="card" style="padding:11px 13px">
+      <div style="font-size:9px;font-weight:700;color:#22D3EE;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Phase 04 — Auto-conversion + Partners</div>
+      <div style="display:flex;gap:12px;margin-bottom:5px">
+        <div style="text-align:center;flex:1"><div style="font-size:18px;font-weight:800;color:#22D3EE">3×</div><div style="font-size:8px;color:var(--d);margin-top:1px">Trial throughput vs Phase 01</div></div>
+        <div style="text-align:center;flex:1"><div style="font-size:18px;font-weight:800;color:var(--green)">80%</div><div style="font-size:8px;color:var(--d);margin-top:1px">Conversion target (Samsara benchmark)</div></div>
+      </div>
+      <div style="font-size:10px;color:var(--m);line-height:1.5">The partner-led model is where Motive's NDR advantage compounds. Every reseller running playbook-certified trials inherits Motive's 126% expansion motion — without Motive hiring a single additional TSM.</div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(34,211,238,.06));border:1px solid rgba(37,99,235,.25);border-radius:10px;padding:10px 13px">
+      <div style="font-size:9px;font-weight:700;color:var(--blt);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px">Why start now</div>
+      <div style="font-size:10px;color:var(--m);line-height:1.6">The 24-week pilot is not just a trial programme. It is the training dataset for every AI layer above. Every trial we run cleanly — with structured data, MEDDIC scores, health signals, conversion outcomes — makes the Phase 02 model more accurate. <b style="color:#fff">We cannot build Phase 03 without Phase 01 data. The system compounds.</b></div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+<!-- S16: Q&A -->
+<div class="slide" id="s16">
+<div class="tbar"></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative">
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:480px;height:480px;background:radial-gradient(circle,rgba(37,99,235,.07) 0%,transparent 65%);border-radius:50%"></div>
+    <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.025"><rect width="100%" height="100%" fill="url(#grid)"/></svg>
+  </div>
+  <div class="m-logo" style="margin-bottom:24px;justify-content:center">
+    <div class="m-sq" style="width:38px;height:38px;border-radius:9px;font-size:20px">M</div>
+    <span class="m-word" style="font-size:22px">motive</span>
+  </div>
+  <div style="font-size:10px;font-weight:600;color:var(--blue);letter-spacing:4px;text-transform:uppercase;margin-bottom:12px">Over to you</div>
+  <div style="font-size:44px;font-weight:800;line-height:1.1;max-width:600px;margin-bottom:12px;letter-spacing:-.4px">I am ready for<br>your questions.</div>
+  <div style="font-size:14px;color:var(--m);max-width:440px;margin-bottom:32px;line-height:1.7">Any slide you want to revisit — competitive intel, playbooks, Monday morning simulation, RACI, live intake demo, or the AI roadmap — I can navigate there directly.</div>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px">
+    <div style="text-align:center;cursor:pointer" onclick="goTo(2)"><div style="width:50px;height:50px;border-radius:13px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:16px">⚠</div><div style="font-size:9px;color:var(--m)">Problem</div></div>
+    <div style="text-align:center;cursor:pointer" onclick="goTo(3)"><div style="width:50px;height:50px;border-radius:13px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.22);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:16px">📊</div><div style="font-size:9px;color:var(--m)">Samsara Intel</div></div>
+    <div style="text-align:center;cursor:pointer" onclick="goTo(7)"><div style="width:50px;height:50px;border-radius:13px;background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.25);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:16px">📋</div><div style="font-size:9px;color:var(--m)">Playbooks</div></div>
+    <div style="text-align:center;cursor:pointer" onclick="goTo(8)"><div style="width:50px;height:50px;border-radius:13px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.22);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:16px">🕗</div><div style="font-size:9px;color:var(--m)">Monday AM</div></div>
+    <div style="text-align:center;cursor:pointer" onclick="goTo(9)"><div style="width:50px;height:50px;border-radius:13px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.22);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:16px">🗓</div><div style="font-size:9px;color:var(--m)">Project Plan</div></div>
+    <div style="text-align:center;cursor:pointer" onclick="goTo(13)"><div style="width:50px;height:50px;border-radius:13px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.22);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:16px">🎯</div><div style="font-size:9px;color:var(--m)">Live Demo</div></div>
+    <div style="text-align:center;cursor:pointer" onclick="goTo(15)"><div style="width:50px;height:50px;border-radius:13px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.22);display:flex;align-items:center;justify-content:center;margin:0 auto 5px;font-size:16px">🤖</div><div style="font-size:9px;color:var(--m)">AI Roadmap</div></div>
+  </div>
+  <div style="font-size:11px;color:var(--d)">Laraib Haider · rabihaider118@gmail.com · linkedin.com/in/laraib-haider-23483a122</div>
+</div>
+</div>
+
+</div><!-- /deck -->
+<script>
+const TOTAL=16;let cur=1;
+function buildDots(){const d=document.getElementById("dots");for(let i=1;i<=TOTAL;i++){const b=document.createElement("div");b.className="dot"+(i===1?" on":"");b.onclick=()=>goTo(i);b.id="dot"+i;d.appendChild(b);}}
+function goTo(n){document.querySelector(".slide.on").classList.remove("on");document.getElementById("dot"+cur).classList.remove("on");cur=Math.max(1,Math.min(TOTAL,n));document.getElementById("s"+cur).classList.add("on");document.getElementById("dot"+cur).classList.add("on");document.getElementById("snum").textContent=String(cur).padStart(2,"0")+" / "+String(TOTAL).padStart(2,"0");document.getElementById("prog").style.width=((cur/TOTAL)*100)+"%";onEnter(cur);}
+function nav(d){goTo(cur+d);}
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key===" ")nav(1);if(e.key==="ArrowLeft")nav(-1);});
+let dayDone=false;
+function runDay(){if(dayDone)return;dayDone=true;let d=0;const el=document.getElementById("day-counter");function tick(){if(d<18){d++;el.textContent=d;setTimeout(tick,d<5?280:d<12?170:110);}}setTimeout(tick,600);}
+function expandPain(n){for(let i=1;i<=4;i++){const b=document.getElementById("pb"+i);if(b){const open=b.style.maxHeight&&b.style.maxHeight!=="0px";b.style.maxHeight=i===n&&!open?"100px":"0px";if(i===n&&!open)b.style.marginTop="7px";else if(i!==n)b.style.marginTop="0";}}}
+function expandRisk(n){for(let i=1;i<=6;i++){const b=document.getElementById("rm"+i);if(b){const open=b.style.maxHeight&&b.style.maxHeight!=="0px";b.style.maxHeight=i===n&&!open?"80px":"0px";if(i===n&&!open)b.style.marginTop="7px";else if(i!==n)b.style.marginTop="0";}}}
+const mData=[{b:"m1",w:28},{b:"m2",w:65},{b:"m3",w:100},{b:"m4",w:85},{b:"m5",w:72},{b:"m6",w:100}];
+function animM(n){const d=mData[n-1];document.getElementById(d.b).style.width=d.w+"%";}
+let m14done=false;
+function animAllM(){if(m14done)return;m14done=true;mData.forEach((d,i)=>setTimeout(()=>document.getElementById(d.b).style.width=d.w+"%",200+i*150));}
+function onEnter(n){if(n===2)runDay();if(n===14)animAllM();}
+// Init all collapsibles
+[1,2,3,4].forEach(i=>{const b=document.getElementById("pb"+i);if(b){b.style.maxHeight="0px";b.style.marginTop="0px";}});
+[1,2,3,4,5,6].forEach(i=>{const b=document.getElementById("rm"+i);if(b){b.style.maxHeight="0px";b.style.marginTop="0px";}});
+// Boot
+buildDots();
+document.getElementById("prog").style.width=((1/TOTAL)*100)+"%";
+</script>
+</body>
+</html>
